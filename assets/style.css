@@ -122,8 +122,6 @@ a:hover { text-decoration: underline; }
 .btn:hover { text-decoration: none; box-shadow: var(--shadow); transform: translateY(-1px); }
 .btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
 .btn-primary:hover { background: var(--brand-2); border-color: var(--brand-2); }
-.btn-kakao { background: #fee500; border-color: #f4dc00; color: #3c1e1e; }
-.btn-kakao:hover { background: #ffeb3b; }
 .btn-ghost { background: transparent; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
