@@ -249,6 +249,24 @@ a.card:hover { text-decoration: none; transform: translateY(-2px); box-shadow: v
 .article-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
 .article-lede { font-size: 17px; color: var(--ink-2); max-width: var(--read); margin: 8px 0 0; }
 
+/* 칼럼 대표 이미지 */
+.article-cover {
+  margin: 26px 0 2px; padding: 0;
+  max-width: var(--read);
+}
+.article-cover img {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  box-shadow: var(--shadow);
+}
+@media (max-width: 620px) {
+  .article-cover { margin-top: 20px; }
+  .article-cover img { border-radius: 12px; }
+}
+
 .article-body { max-width: var(--read); padding: 26px 0 8px; }
 .article-body h2 {
   font-size: clamp(20px, 2.6vw, 24px); letter-spacing: -0.03em; line-height: 1.4;
