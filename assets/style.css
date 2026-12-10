@@ -300,6 +300,13 @@ a.card:hover { text-decoration: none; transform: translateY(-2px); box-shadow: v
   font-size: 11px; font-weight: 800; display: grid; place-items: center;
 }
 
+.article-body blockquote {
+  margin: 0 0 20px; padding: 14px 18px; border-left: 3px solid var(--accent-line, var(--line));
+  border-radius: 0 10px 10px 0; background: var(--bg-soft);
+  font-size: 15px; color: var(--ink);
+}
+.article-body blockquote p { margin: 0 !important; }
+
 .table-wrap { overflow-x: auto; margin: 0 0 22px; border: 1px solid var(--line); border-radius: 12px; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 520px; }
 th, td { padding: 11px 13px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
