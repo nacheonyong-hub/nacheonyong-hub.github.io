@@ -129,15 +129,17 @@
     /* 결과 영수증 */
     .receipt { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
       padding: 18px 18px 16px; margin-bottom: 14px; box-shadow: var(--shadow-lg); }
-    .rhead { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--ink);
+    .rhead { display: flex; align-items: center; gap: 10px; border-bottom: 2px solid var(--ink);
       padding-bottom: 8px; margin-bottom: 12px; }
-    .rhead b { font-size: 13px; letter-spacing: .18em; }
-    .rhead span { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--muted); }
-    .stamp { position: absolute; right: 18px; top: 48px; width: 68px; height: 68px; border: 2.5px solid var(--accent); border-radius: 50%;
-      color: var(--accent); display: grid; place-content: center; text-align: center; font-weight: 800; font-size: 11px; line-height: 1.25;
-      letter-spacing: .05em; transform: rotate(-12deg); opacity: 0; transition: .3s ease; pointer-events: none; }
-    .stamp.on { opacity: .8; }
-    .stamp::before { content: ''; position: absolute; inset: 5px; border: 1px solid currentColor; border-radius: 50%; opacity: .55; }
+    .rhead b { font-size: 13px; letter-spacing: .18em; flex: 0 0 auto; }
+    .rhead span { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--muted); margin-left: auto; }
+    .stamp { flex: 0 0 auto; width: 46px; height: 46px; border: 2px solid var(--accent); border-radius: 50%;
+      color: var(--accent); display: grid; place-content: center; text-align: center; font-weight: 800; font-size: 9.5px;
+      line-height: 1.2; letter-spacing: .04em; transform: rotate(-12deg); opacity: 0; transition: .3s ease;
+      pointer-events: none; position: relative; margin-top: -6px; }
+    .stamp.on { opacity: .85; }
+    .stamp::before { content: ''; position: absolute; inset: 4px; border: 1px solid currentColor; border-radius: 50%; opacity: .55; }
+    .rc-sum span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 62%; }
     .rrow { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 7px 0; font-size: 13.5px; color: var(--ink-2); }
     .rrow .n { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; color: var(--ink); white-space: nowrap; }
     .rrow.minus .n { color: var(--accent); }
@@ -175,7 +177,12 @@
     .rc-body { flex: 1; min-width: 0; }
     .rc .rline { padding: 4px 0; }
     .rc .rline label { font-size: 12.5px; min-width: 38px; }
-    .rc .amt-in { width: 52%; min-width: 96px; font-size: 16px; }
+    .rc .amt-in { width: auto; flex: 1 1 56px; min-width: 0; font-size: 16px; }
+    @media (max-width: 420px) {
+      .rc-thumb { width: 48px; height: 48px; }
+      .rc .rline { gap: 5px; }
+      .rc .rline label { min-width: 32px; font-size: 12px; }
+    }
     .rc-del { flex: 0 0 auto; border: 0; background: transparent; color: var(--muted); font-size: 15px; line-height: 1;
       cursor: pointer; padding: 4px 2px; font-family: inherit; }
     .rc-del:hover { color: var(--brand-2); }
@@ -353,8 +360,7 @@
         <!-- 결과 -->
         <div class="calc-col-result">
           <section class="receipt" aria-live="polite">
-            <div class="rhead"><b>정 산 결 과</b><span id="c-rcpt">NO. 0000</span></div>
-            <div class="stamp" id="c-stamp">실손<br />청구</div>
+            <div class="rhead"><b>정 산 결 과</b><span class="stamp" id="c-stamp">실손<br />청구</span><span id="c-rcpt">NO. 0000</span></div>
             <div class="rrow"><span>총 진료비</span><span class="n" id="c-out-total">0원</span></div>
             <div class="rrow"><span>상대·자동차보험 부담<small id="c-out-other-note">대인배상 지급분</small></span><span class="n" id="c-out-other">0원</span></div>
             <div class="rrow"><span>내 부담 치료비<small>과실상계·자기부담금 등 실제로 내가 낼 돈</small></span><span class="n" id="c-out-mine">0원</span></div>
