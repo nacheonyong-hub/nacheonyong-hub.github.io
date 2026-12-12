@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>교통사고 과실비율·실손 청구 계산기 — 과실상계로 낸 치료비, 실손으로 얼마 돌려받나 | 보험재무주치의</title>
+  <meta name="description" content="총 진료비와 내 과실비율을 넣으면 상대 부담, 내 과실 본인부담, 실손 청구 예상액을 세대별 기준(1·2·3·4세대)으로 나눠 계산합니다. 과실상계 후 본인부담의료비만 보상되는 표준약관 구조, 1·2세대 40% 규칙, 통원 공제, 청구 서류까지 정리했습니다." />
+  <meta name="author" content="보험재무주치의" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://nacheonyong-hub.github.io/traffic-accident-silson-calculator.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="보험재무주치의" />
+  <meta property="og:title" content="교통사고 과실비율·실손 청구 계산기" />
+  <meta property="og:description" content="과실상계로 내가 부담한 치료비만 실손 청구 대상입니다. 세대별 자기부담률과 통원 공제를 넣어 예상 환급액을 계산해 보세요." />
+  <meta property="og:url" content="https://nacheonyong-hub.github.io/traffic-accident-silson-calculator.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23123f6d'/%3E%3Cpath d='M32 12l16 6v12c0 11-7 18-16 22-9-4-16-11-16-22V18z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 32l5 5 10-10' fill='none' stroke='%237fd4c8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "교통사고 과실비율·실손 청구 계산기",
+    "url": "https://nacheonyong-hub.github.io/traffic-accident-silson-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko-KR",
+    "description": "교통사고 진료비와 과실비율을 입력하면 상대방 부담분, 내 과실 본인부담금, 세대별 실손 청구 예상액, 최종 실제 부담액을 계산합니다.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "보험재무주치의" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "상대 과실이 100%면 실손 청구할 게 없나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "대부분 그렇습니다. 상대 대인배상이 치료비 전액을 지급하면 과실상계로 빠지는 금액이 없어 본인부담의료비가 남지 않습니다. 다만 2009년 9월 이전 1세대 상품의 일반상해의료비 담보는 의료비 총액의 50%를 지급하는 약관이 있어 확인이 필요합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "합의금에서 치료비가 빠졌는데 실손으로 받을 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "받을 수 있습니다. 과실상계로 공제된 치료비는 표준약관이 말하는 본인부담의료비에 해당합니다. 다만 2009년 10월~2015년 12월 가입 계약은 그 금액의 40%, 4세대는 급여 80%·비급여 70%로 계산합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "자손·자상으로 처리했는데 실손 청구도 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "자동차보험에서 이미 보상받은 치료비는 실손에서 다시 나오지 않습니다. 자기부담금이나 가입금액 한도를 넘어 직접 낸 금액이 남았을 때만 그 금액을 실손으로 청구할 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "계산기 결과와 실제 지급액이 다른 이유는 무엇인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "계산기는 표준약관의 자기부담률과 통원 공제만 반영합니다. 실제 지급액은 가입한 약관의 보상 조항, 통원 1회당 한도, 3대 비급여 연간 한도·횟수, 한방 비급여처럼 보상하지 않는 항목, 병원이 청구한 진료수가 인정 범위에 따라 달라집니다." }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5148490092056426"
+       crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KN5LTYPFZ5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KN5LTYPFZ5');
+  </script>
+  <style>
+    /* ── 계산기 전용 ── */
+    .calc-sec { padding: 8px 0 20px; }
+    .calc-grid { display: grid; grid-template-columns: minmax(0,1fr) 400px; gap: 20px; align-items: start; }
+    .calc-col-result { position: sticky; top: 84px; }
+    @media (max-width: 940px) { .calc-grid { grid-template-columns: 1fr; } .calc-col-result { position: static; } }
+
+    .cc { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .cc-h { display: flex; align-items: baseline; gap: 8px; margin: 0 0 12px; }
+    .cc-h h2 { font-size: 15px; margin: 0; letter-spacing: -0.02em; }
+    .cc-h span { font-size: 12px; color: var(--muted); font-weight: 400; }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+    .rline { display: flex; align-items: center; gap: 6px; padding: 7px 0; border-bottom: 1px dotted var(--line); }
+    .rline:last-of-type { border-bottom: 0; }
+    .rline label { font-size: 14px; color: var(--ink-2); white-space: nowrap; }
+    .rline .lead { flex: 1; min-width: 12px; border-bottom: 1px dotted var(--line); height: 1px; margin-bottom: 4px; }
+    .rline .unit { font-size: 12.5px; color: var(--muted); }
+    .amt-in { width: 48%; min-width: 140px; text-align: right; border: 0; background: transparent; color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 18px; font-weight: 600; padding: 2px 0; }
+    .amt-in:focus { outline: 0; border-bottom: 1.5px solid var(--brand-2); }
+    .amt-in::placeholder { color: var(--muted); font-weight: 400; font-size: 15px; }
+    .total-line { display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; padding-top: 10px; border-top: 1.5px solid var(--ink); }
+    .total-line span { font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+    .total-line b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 19px; }
+    .cc-hint { margin: 9px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+    .dial-wrap { display: flex; align-items: center; gap: 18px; }
+    .dial { position: relative; width: 128px; height: 128px; flex: 0 0 auto; }
+    .dial svg { display: block; width: 128px; height: 128px; transform: rotate(-90deg); }
+    .dial-c { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1.1; }
+    .dial-c small { display: block; font-size: 10.5px; color: var(--muted); letter-spacing: .06em; margin-bottom: 2px; }
+    .dial-c b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 27px; color: var(--brand-2); letter-spacing: -.03em; }
+    .dial-legend { flex: 1; min-width: 0; display: grid; gap: 7px; }
+    .lg { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--ink-2); }
+    .lg i { width: 9px; height: 9px; border-radius: 3px; flex: 0 0 auto; }
+    .lg b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin-left: auto; font-size: 13px; }
+    input[type=range] { width: 100%; height: 32px; margin: 4px 0 0; accent-color: var(--brand-2); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--card); color: var(--ink-2); cursor: pointer; line-height: 1.3; }
+    .chip:hover { border-color: var(--brand-2); }
+    .chip[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); font-weight: 700; }
+    .chip small { font-weight: 400; opacity: .75; margin-left: 3px; font-size: 11px; }
+
+    .seg { display: grid; gap: 6px; }
+    .seg .chip { width: 100%; text-align: center; padding: 9px 6px; border-radius: 11px; }
+    .frow { margin-bottom: 15px; }
+    .frow:last-child { margin-bottom: 0; }
+    .flb { font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; margin-bottom: 6px; }
+    .subf { margin-top: 8px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 11px; background: var(--bg-soft); }
+    .subf .flb { margin-bottom: 7px; }
+    .is-hidden { display: none !important; }
+
+    /* 결과 영수증 */
+    .receipt { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      padding: 18px 18px 16px; margin-bottom: 14px; box-shadow: var(--shadow-lg); }
+    .rhead { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px; margin-bottom: 12px; }
+    .rhead b { font-size: 13px; letter-spacing: .18em; }
+    .rhead span { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--muted); }
+    .stamp { position: absolute; right: 18px; top: 48px; width: 68px; height: 68px; border: 2.5px solid var(--accent); border-radius: 50%;
+      color: var(--accent); display: grid; place-content: center; text-align: center; font-weight: 800; font-size: 11px; line-height: 1.25;
+      letter-spacing: .05em; transform: rotate(-12deg); opacity: 0; transition: .3s ease; pointer-events: none; }
+    .stamp.on { opacity: .8; }
+    .stamp::before { content: ''; position: absolute; inset: 5px; border: 1px solid currentColor; border-radius: 50%; opacity: .55; }
+    .rrow { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 7px 0; font-size: 13.5px; color: var(--ink-2); }
+    .rrow .n { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; color: var(--ink); white-space: nowrap; }
+    .rrow.minus .n { color: var(--accent); }
+    .rrow.minus .n::before { content: '− '; }
+    .rrow small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 400; }
+    .rdash { border-top: 1.5px dashed var(--line); margin: 8px 0; }
+    .rfinal { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 4px; }
+    .rfinal .lb { font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: .03em; }
+    .rfinal .n { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 29px; font-weight: 700;
+      color: var(--brand); letter-spacing: -.03em; line-height: 1.05; }
+    .rfinal .n small { font-size: 14px; margin-left: 2px; color: var(--muted); }
+    .basis { margin: 12px 0 0; padding: 9px 11px; border-radius: 9px; background: var(--brand-soft); color: var(--brand);
+      font-size: 12px; line-height: 1.55; }
+    .warnbox { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--warn-bg);
+      border: 1px solid var(--warn-line); font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+
+    .chk { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px dotted var(--line); cursor: pointer; }
+    .chk:last-child { border-bottom: 0; }
+    .chk .box { width: 20px; height: 20px; flex: 0 0 auto; border: 1.5px solid var(--line); border-radius: 6px;
+      display: grid; place-content: center; background: var(--bg-soft); color: transparent; font-size: 12px; font-weight: 800; margin-top: 2px; transition: .12s; }
+    .chk[aria-checked="true"] .box { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .chk .t { font-size: 13.5px; color: var(--ink-2); line-height: 1.45; }
+    .chk .t em { font-style: normal; display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .chk[aria-checked="true"] .t { color: var(--muted); }
+
+    /* 영수증 목록 */
+    .rc { border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px 9px; margin-bottom: 9px; background: var(--card); }
+    .rc-top { display: flex; gap: 10px; align-items: flex-start; }
+    .rc-no { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 7px; background: var(--brand-soft); color: var(--brand-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 700;
+      display: grid; place-content: center; margin-top: 5px; }
+    .rc-thumb { flex: 0 0 auto; width: 58px; height: 58px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line);
+      background: var(--bg-soft); display: grid; place-content: center; font-size: 19px; color: var(--muted); cursor: pointer; }
+    .rc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rc-body { flex: 1; min-width: 0; }
+    .rc .rline { padding: 4px 0; }
+    .rc .rline label { font-size: 12.5px; min-width: 38px; }
+    .rc .amt-in { width: 52%; min-width: 96px; font-size: 16px; }
+    .rc-del { flex: 0 0 auto; border: 0; background: transparent; color: var(--muted); font-size: 15px; line-height: 1;
+      cursor: pointer; padding: 4px 2px; font-family: inherit; }
+    .rc-del:hover { color: var(--brand-2); }
+    .rc-sum { display: flex; justify-content: space-between; align-items: baseline; margin-top: 7px; padding-top: 6px;
+      border-top: 1px dotted var(--line); font-size: 11.5px; color: var(--muted); }
+    .rc-sum b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+    .rc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+    .btn-add { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 8px; border-radius: 12px;
+      border: 1px dashed var(--brand-2); background: var(--brand-soft); color: var(--brand-2); font: inherit; font-size: 13px;
+      font-weight: 700; cursor: pointer; text-align: center; line-height: 1.3; }
+    .btn-add:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .btn-add.ghost { border-color: var(--line); background: var(--bg-soft); color: var(--ink-2); font-weight: 600; }
+    .btn-add.ghost:hover { border-color: var(--brand-2); background: var(--card); color: var(--brand-2); }
+    .total-split { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .lightbox { position: fixed; inset: 0; z-index: 90; background: rgba(10,12,16,.9); display: none;
+      align-items: center; justify-content: center; flex-direction: column; gap: 12px; padding: 20px; }
+    .lightbox.on { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 80vh; border-radius: 10px; object-fit: contain; background: #fff; }
+    .lightbox .cap { color: #e8eef7; font-size: 13px; }
+    .lightbox .x { position: absolute; top: 16px; right: 16px; border: 0; background: rgba(255,255,255,.16); color: #fff;
+      width: 40px; height: 40px; border-radius: 50%; font-size: 17px; cursor: pointer; }
+
+    /* 본문 */
+    .article-body .calc-table th { white-space: normal; }
+    .legend-note { font-size: 13px; color: var(--muted); margin: -6px 0 18px; }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html">
+      <span class="logo-mark" aria-hidden="true">주</span>
+      <span>보험재무주치의<small>보험 고지·청구 가이드</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="index.html#columns">보험 칼럼</a>
+      <a href="traffic-accident-silson-calculator.html" class="is-active">계산기</a>
+      <a href="about.html" class="nav-hide">소개</a>
+      <a class="nav-cta" href="https://nacheonyong-hub.github.io/insurance-check-/" target="_blank" rel="noopener">🔎 자가진단</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="article-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="index.html">홈</a><span>›</span><span>교통사고 과실·실손 계산기</span>
+      </nav>
+      <h1>교통사고 과실비율·실손 청구 계산기</h1>
+      <div class="article-meta">
+        <span>보험재무주치의</span>
+        <span>2026년 12월 12일</span>
+        <span>실손 청구 · 자동차보험</span>
+      </div>
+      <p class="article-lede">
+        교통사고 치료비는 먼저 자동차보험이 냅니다. 내 과실이 있으면 그 비율만큼은 내 몫이 되고,
+        실손은 <b>그 본인부담금만</b> 다시 계산합니다. 영수증 사진을 여러 장 올리고 금액만 넣으면,
+        세대별 기준으로 합계에서 얼마가 돌아오는지 나눠서 보여줍니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="calc-sec">
+    <div class="wrap">
+      <div class="calc-grid">
+
+        <!-- 입력 -->
+        <div>
+          <section class="cc">
+            <div class="cc-h"><h2>① 영수증</h2><span id="c-rc-count">0장</span></div>
+            <div id="c-rc-list"></div>
+            <div class="rc-actions">
+              <label class="btn-add" for="c-rc-file">📷 사진으로 추가</label>
+              <input class="visually-hidden" id="c-rc-file" type="file" accept="image/*" multiple />
+              <button class="btn-add ghost" type="button" id="c-rc-add">＋ 직접 입력</button>
+            </div>
+            <div class="total-line"><span>합계</span><b id="c-total" class="mono">0원</b></div>
+            <div class="total-split"><span id="c-split-g">급여 0원</span><span id="c-split-n">비급여 0원</span></div>
+            <p class="cc-hint">영수증 사진은 여러 장 고를 수 있고, 고른 장수만큼 입력칸이 한 장씩 생깁니다. 사진은 브라우저 안에서만 미리보기로 쓰이며 어디로도 전송되지 않습니다. 각 영수증의 급여·비급여 금액을 넣으면 합계로 계산합니다.</p>
+          </section>
+
+          <section class="cc">
+            <div class="cc-h"><h2>② 내 과실비율</h2><span>과실비율 인정기준 또는 합의 결과</span></div>
+            <div class="dial-wrap">
+              <div class="dial">
+                <svg viewBox="0 0 128 128" aria-hidden="true">
+                  <circle cx="64" cy="64" r="53" fill="none" stroke="var(--brand)" stroke-width="13" stroke-linecap="round" opacity=".2"></circle>
+                  <circle id="c-arc" cx="64" cy="64" r="53" fill="none" stroke="var(--brand-2)" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 333"></circle>
+                </svg>
+                <div class="dial-c"><small>내 과실</small><b id="c-fault-out">0%</b></div>
+              </div>
+              <div class="dial-legend">
+                <div class="lg"><i style="background:var(--brand-2)"></i>내 과실<b id="c-lg-mine">0%</b></div>
+                <div class="lg"><i style="background:var(--brand);opacity:.3"></i>상대 과실<b id="c-lg-other">100%</b></div>
+                <input type="range" id="c-range" min="0" max="100" step="5" value="0" aria-label="내 과실비율" />
+              </div>
+            </div>
+            <div class="chips" id="c-chips">
+              <button class="chip" type="button" data-fault="0">0%</button>
+              <button class="chip" type="button" data-fault="10">10%</button>
+              <button class="chip" type="button" data-fault="20">20%</button>
+              <button class="chip" type="button" data-fault="30">30%</button>
+              <button class="chip" type="button" data-fault="50">50%</button>
+              <button class="chip" type="button" data-fault="70">70%</button>
+              <button class="chip" type="button" data-fault="100">100%</button>
+            </div>
+          </section>
+
+          <section class="cc">
+            <div class="cc-h"><h2>③ 계산 조건</h2><span>증권과 영수증에서 확인</span></div>
+
+            <div class="frow">
+              <div class="flb">치료 구분</div>
+              <div class="seg" id="c-care" style="grid-template-columns:1fr 1fr">
+                <button class="chip" type="button" data-care="in">입원</button>
+                <button class="chip" type="button" data-care="out">통원</button>
+              </div>
+            </div>
+
+            <div class="frow is-hidden" id="c-tier-row">
+              <div class="flb">통원한 의료기관</div>
+              <div class="seg" id="c-tier" style="grid-template-columns:repeat(3,1fr)">
+                <button class="chip" type="button" data-tier="clinic">의원</button>
+                <button class="chip" type="button" data-tier="hospital">병원</button>
+                <button class="chip" type="button" data-tier="general">종합·상급</button>
+              </div>
+              <p class="cc-hint">영수증 위쪽에 찍힌 의료기관 종별을 보세요. 간판 이름이 아니라 종별이 공제 기준입니다.</p>
+            </div>
+
+            <div class="frow">
+              <div class="flb">내 실손 세대</div>
+              <div class="seg" id="c-gen" style="grid-template-columns:repeat(4,1fr)">
+                <button class="chip" type="button" data-gen="1">1세대<small>~09.9</small></button>
+                <button class="chip" type="button" data-gen="2">2세대<small>09.10~</small></button>
+                <button class="chip" type="button" data-gen="3">3세대<small>17.4~</small></button>
+                <button class="chip" type="button" data-gen="4">4세대<small>21.7~</small></button>
+              </div>
+              <div class="subf is-hidden" id="c-late-row">
+                <div class="flb">2세대 가입 시기</div>
+                <div class="seg" id="c-late" style="grid-template-columns:1fr 1fr">
+                  <button class="chip" type="button" data-late="0">2009.10~2015.12</button>
+                  <button class="chip" type="button" data-late="1">2016.1 이후</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="frow">
+              <div class="flb">자동차보험 처리 방식</div>
+              <div class="seg" id="c-mode">
+                <button class="chip" type="button" data-mode="daein">대인배상 합의 · 내 과실만큼 상계</button>
+                <button class="chip" type="button" data-mode="jason">자손·자상으로 처리</button>
+                <button class="chip" type="button" data-mode="none">자동차보험 미적용 · 건강보험으로 진료</button>
+              </div>
+              <div class="subf is-hidden" id="c-deduct-row">
+                <div class="flb">자손·자상 자기부담금</div>
+                <div class="rline" style="border-bottom:0;padding:0">
+                  <span class="lead"></span>
+                  <input class="amt-in" id="c-deduct" type="text" inputmode="numeric" autocomplete="off" placeholder="200,000" aria-label="자손·자상 자기부담금" />
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <p class="cc-hint" id="c-mode-hint"></p>
+            </div>
+          </section>
+        </div>
+
+        <!-- 결과 -->
+        <div class="calc-col-result">
+          <section class="receipt" aria-live="polite">
+            <div class="rhead"><b>정 산 결 과</b><span id="c-rcpt">NO. 0000</span></div>
+            <div class="stamp" id="c-stamp">실손<br />청구</div>
+            <div class="rrow"><span>총 진료비</span><span class="n" id="c-out-total">0원</span></div>
+            <div class="rrow"><span>상대·자동차보험 부담<small id="c-out-other-note">대인배상 지급분</small></span><span class="n" id="c-out-other">0원</span></div>
+            <div class="rrow"><span>내 부담 치료비<small>과실상계·자기부담금 등 실제로 내가 낼 돈</small></span><span class="n" id="c-out-mine">0원</span></div>
+            <div class="rrow minus"><span>실손 청구 예상액<small id="c-out-sil-note">—</small></span><span class="n" id="c-out-sil">0원</span></div>
+            <div class="rdash"></div>
+            <div class="rfinal">
+              <span class="lb">최종 실제 부담</span>
+              <span class="n" id="c-out-final">0<small>원</small></span>
+            </div>
+            <p class="basis" id="c-basis">조건을 입력하면 적용 기준이 표시됩니다.</p>
+            <div class="warnbox is-hidden" id="c-warn"></div>
+          </section>
+
+          <section class="cc">
+            <div class="cc-h"><h2>청구 서류 체크</h2><span id="c-chk-count">0 / 7</span></div>
+            <div id="c-checklist"></div>
+          </section>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="article-body" style="margin:0 auto; max-width:var(--read);">
+    <div class="wrap" style="padding:0 20px;">
+
+      <div class="summary-box">
+        <h2>먼저 기억할 세 가지</h2>
+        <ul>
+          <li>실손은 자동차보험이 낸 치료비를 다시 주지 않습니다. 기준은 <b>과실상계 후 금액</b>입니다.</li>
+          <li>내 과실만큼 상계된 치료비는 <b>본인부담의료비</b>로 실손 청구 대상입니다.</li>
+          <li>2009년 10월~2015년 12월 가입 계약은 그 금액의 <b>40%</b>만, 4세대는 급여 80%·비급여 70%를 받습니다.</li>
+        </ul>
+      </div>
+
+      <h2>치료비가 움직이는 순서</h2>
+      <p>
+        사고가 접수되면 치료비는 상대 차의 <b>대인배상</b>(또는 내 차의 자기신체사고·자동차상해)에서 병원으로 지급됩니다.
+        이때 지급 기준은 건강보험 수가가 아니라 <b>자동차보험 진료수가</b>입니다. 합의 단계에서 내 과실 비율이 정해지면,
+        그 비율만큼은 상대 보험이 부담하지 않고 나에게 돌아옵니다. 이 금액이 실손으로 넘어가는 유일한 통로입니다.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>처리 방식</th><th>치료비를 내는 곳</th><th>내가 부담하는 금액</th><th>실손 청구</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>대인배상 합의</td><td>상대 보험사</td><td>총 진료비 × 내 과실비율</td><td>상계된 본인부담금</td></tr>
+            <tr><td>자손·자상</td><td>내 자동차보험</td><td>자기부담금, 한도 초과분</td><td>그 자기부담금·초과분</td></tr>
+            <tr><td>자동차보험 미적용</td><td>없음(건강보험 적용)</td><td>급여 본인부담금 + 비급여</td><td>병원에 낸 금액 전체</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="legend-note">표준약관 제4조는 자동차보험(공제 포함)에서 보상받는 치료관계비를 과실상계 후 금액 기준으로 보상하지 않되, 자동차보험 진료수가 기준에 따라 발생한 실제 본인부담의료비는 보상한다고 정합니다.</p>
+
+      <h2>세대별 자기부담률과 통원 공제</h2>
+      <p>
+        같은 본인부담금이라도 가입 시기에 따라 돌려받는 비율이 다릅니다. 통원은 <b>정액 공제금액과 정률 자기부담 중 큰 금액</b>을 빼는 구조라,
+        진료비가 작으면 정액 공제가 먼저 걸려 받을 돈이 없어지기도 합니다.
+      </p>
+      <div class="table-wrap">
+        <table class="calc-table">
+          <thead>
+            <tr><th>세대</th><th>가입 시기</th><th>입원 보상</th><th>통원 공제</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1세대</td><td>~2009.9</td><td>상품별(손해보험사 0% 자기부담, 생명보험사 20% 등)</td><td>외래·약제 5,000원 정액</td></tr>
+            <tr><td>2세대</td><td>2009.10~2017.3</td><td>급여 90% · 비급여 80%</td><td>의원 1만·병원 1.5만·종합 2만, 약국 8천</td></tr>
+            <tr><td>3세대</td><td>2017.4~2021.6</td><td>급여 90% · 비급여 80%(3대 비급여 특약 70%)</td><td>의원 1만·병원 1.5만·종합 2만, 약국 8천</td></tr>
+            <tr><td>4세대</td><td>2021.7~</td><td>급여 80% · 비급여 70%</td><td>급여 1만(병·의원)·2만(종합·상급), 비급여 3만</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="legend-note">같은 세대 안에서도 표준형·선택형에 따라 비율이 다릅니다. 2015년 9월 이전 2세대는 비급여도 10% 자기부담인 상품이 있고, 1세대는 상품마다 약관이 달라 증권 확인이 먼저입니다.</p>
+
+      <h2>자동차보험 본인부담분의 40% 규칙</h2>
+      <p>
+        금융분쟁조정위원회는 자동차보험으로 처리해 건강보험 요양급여 절차를 거치지 않은 본인부담금에 대해,
+        <b>실제 부담 의료비의 40%</b>를 보상하도록 정한 옛 약관 조항을 적용했습니다(조정번호 제2020-9호, 치료비 2,712만 원 중 과실 20%인 542만 원을 공제한 사안).
+        2016년 1월 표준약관 개정으로 이 조항이 빠지면서, 2016년 이후 가입 계약은 일반 보상비율(90%·80%)을 적용합니다.
+        계산기의 2세대 ‘가입 시기’ 선택이 이 갈림길입니다.
+      </p>
+
+      <h2>2023년부터 달라진 경상환자 정산</h2>
+      <p>
+        2023년 1월 1일 이후 사고부터는 차량 운전자인 경상환자(상해 12~14급)의 내 과실분 치료비를 본인이 부담합니다.
+        상대 대인배상Ⅰ 한도(12급 120만 원, 13급 80만 원, 14급 50만 원)를 넘는 치료비 가운데 내 과실 비율만큼이 대상이고,
+        먼저 상대 보험사가 전액을 지급한 뒤 환수합니다. 이때 내 자손·자상에서 먼저 처리되면 실손에 남는 금액이 없고,
+        자손에 가입하지 않았거나 한도를 넘어 직접 낸 금액만 실손으로 청구할 수 있습니다. 보행자·자전거는 이 방식이 적용되지 않습니다.
+      </p>
+
+      <h2>청구할 때 챙기는 서류</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>서류</th><th>받는 곳</th><th>왜 필요한가</th></tr></thead>
+          <tbody>
+            <tr><td>보험금 청구서, 신분증</td><td>보험사 앱·실손24</td><td>청구 기본 서류</td></tr>
+            <tr><td>진료비 계산서·영수증</td><td>병원·약국</td><td>급여·비급여가 나뉜 실제 금액</td></tr>
+            <tr><td>진료비 세부산정내역서</td><td>병원</td><td>치료 항목별 금액 확인</td></tr>
+            <tr><td>입·통원 확인서 또는 진단서</td><td>병원</td><td>사고일과 상병명</td></tr>
+            <tr><td>자동차보험 처리 내역(지급결의서·합의서)</td><td>상대·내 보험사</td><td>이미 보상된 금액과 과실비율</td></tr>
+            <tr><td>자손·자상 지급 내역</td><td>내 자동차보험사</td><td>중복 보상 방지</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        자동차보험으로 진료해 병원 창구에서 낸 돈이 없어도 영수증과 세부내역서는 발급받을 수 있습니다.
+        자동차보험사가 낸 금액과 내가 낸 금액이 구분되지 않으면 보험사가 항목별 확인을 요청할 수 있으니, 처음부터 나눠서 받아 두는 편이 낫습니다.
+      </p>
+
+      <h2>계산에서 빠지는 것들</h2>
+      <ul>
+        <li><b>한방 비급여</b> — 첩약·약침처럼 한의사 진료로 생긴 비급여는 현행 약관상 실손 비급여 특약에서 보상하지 않습니다.</li>
+        <li><b>3대 비급여 한도</b> — 도수치료 연 350만 원·50회, 비급여 주사료 연 250만 원·50회, MRI 연 300만 원 같은 한도가 따로 있습니다.</li>
+        <li><b>통원 1회당 한도</b> — 4세대는 1회당 10·15·20만 원 중 가입한 금액까지, 비급여 통원은 연 100회까지입니다.</li>
+        <li><b>자기부담 연 200만 원 초과분</b> — 급여 입원 자기부담이 연 200만 원을 넘으면 초과분을 추가로 보상합니다. 비급여에는 같은 조항이 없습니다.</li>
+        <li><b>청구권 3년</b> — 합의·정산이 끝난 시점부터 3년이 지나면 청구권이 소멸합니다.</li>
+      </ul>
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq" style="max-width:var(--read)">
+        <details open>
+          <summary>상대 과실이 100%면 실손 청구할 게 없나요?</summary>
+          <p>대부분 그렇습니다. 상대 대인배상이 전액을 지급하면 과실상계로 빠지는 금액이 없어 본인부담의료비가 남지 않습니다. 다만 2009년 9월 이전 1세대 상품의 일반상해의료비 담보는 의료비 총액의 50%를 지급하는 약관이 있어, 증권의 보상 조항을 직접 확인해야 합니다.</p>
+        </details>
+        <details>
+          <summary>합의금에서 치료비가 빠졌는데 실손으로 받을 수 있나요?</summary>
+          <p>받을 수 있습니다. 과실상계로 공제된 치료비는 표준약관의 본인부담의료비에 해당합니다. 2009년 10월~2015년 12월 가입 계약은 그 금액의 40%, 2016년 이후 계약은 일반 보상비율, 4세대는 급여 80%·비급여 70%로 계산합니다. 통원은 회당 공제금액을 먼저 뺍니다.</p>
+        </details>
+        <details>
+          <summary>자손·자상으로 처리했는데 실손 청구도 되나요?</summary>
+          <p>자동차보험에서 이미 보상받은 치료비는 실손에서 다시 나오지 않습니다. 자기부담금이나 가입금액 한도를 넘어 직접 낸 금액이 남았을 때만 그 금액을 청구할 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>계산기 결과와 실제 지급액이 다른 이유는 무엇인가요?</summary>
+          <p>계산기는 표준약관의 자기부담률과 통원 공제만 반영합니다. 실제 지급액은 가입한 약관의 보상 조항, 통원 1회당 한도, 3대 비급여 한도·횟수, 한방 비급여 같은 보상 제외 항목, 병원이 청구한 진료수가의 인정 범위에 따라 달라집니다.</p>
+        </details>
+      </div>
+
+      <div class="disclaimer">
+        <strong>안내</strong> — 이 계산기는 금융감독원 고시 실손의료보험 표준약관의 자기부담률·통원 공제금액을 기준으로 한 참고 도구입니다.
+        특정 상품의 가입을 권하지 않으며, 지급 여부와 금액은 가입한 상품의 약관과 보험사 심사로 정해집니다.
+        과실비율이 다투어지는 중이라면 비율이 확정된 뒤에 정산하는 편이 안전합니다.
+      </div>
+
+      <div class="sources">
+        <h2>참고 자료</h2>
+        <ul>
+          <li>보험업감독업무시행세칙 별표 15 — 실손의료보험 표준약관 제3조·제4조·제7조 (자동차보험 보상분 면책, 본인부담의료비, 청구 서류)</li>
+          <li>금융위원회 보도자료 — 7월 1일부터 제4세대 실손의료보험이 출시됩니다 (2021.6.29, 자기부담비율·통원 공제금액)</li>
+          <li>금융분쟁조정위원회 조정결정 제2020-9호 — 자동차보험 과실상계분에 적용되는 보상비율</li>
+          <li>금융위원회·국토교통부 자동차보험 제도개선 (2021.9.30, 경상환자 과실책임주의)</li>
+        </ul>
+      </div>
+
+      <div class="related">
+        <h2>이어서 보면 좋은 글</h2>
+        <div class="related-grid">
+          <a href="articles/pedestrian-traffic-disability.html"><span>운전자보험</span>보행 중 교통사고 후유장해 — 교통상해가 운전하지 않아도 되는 이유</a>
+          <a href="articles/auto-family-sibling.html"><span>자동차보험</span>가족한정에 형제·자매가 빠지는 이유</a>
+          <a href="articles/colon-polyp-claim.html"><span>실손 청구</span>건강검진 중 대장용종 절제, 실손·수술비 청구</a>
+          <a href="articles/silson-noncovered-surcharge.html"><span>실손보험</span>4세대 실손 비급여 할인·할증 구간</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>보험재무주치의</h2>
+        <p>보험 고지·청구·보장 점검을 다루는 보험설계사의 실무 가이드입니다.</p>
+        <p>이 사이트의 글과 계산기는 일반적인 정보 제공을 목적으로 하며, 특정 상품의 가입 권유나 보험금 지급을 보장하지 않습니다.</p>
+      </div>
+      <div>
+        <h2>메뉴</h2>
+        <ul>
+          <li><a href="index.html">홈</a></li>
+          <li><a href="index.html#columns">보험 칼럼</a></li>
+          <li><a href="traffic-accident-silson-calculator.html">교통사고 과실·실손 계산기</a></li>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>바로가기</h2>
+        <ul>
+          <li><a href="https://nacheonyong-hub.github.io/insurance-check-/" target="_blank" rel="noopener">보험 고지·청구 자가진단</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 보험재무주치의. All rights reserved.</span>
+      <span>이 사이트는 광고 수익으로 운영됩니다.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="c-lightbox" role="dialog" aria-label="영수증 사진 크게 보기">
+  <button class="x" type="button" id="c-lb-close" aria-label="닫기">✕</button>
+  <img id="c-lb-img" alt="영수증 사진 확대" src="" />
+  <div class="cap" id="c-lb-cap"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var GENS = {
+    '1': { gl:1.00, nl:1.00, fixed:{clinic:5000, hospital:5000, general:5000}, name:'1세대' },
+    '2': { gl:0.90, nl:0.80, fixed:{clinic:10000, hospital:15000, general:20000}, name:'2세대' },
+    '3': { gl:0.90, nl:0.80, fixed:{clinic:10000, hospital:15000, general:20000}, name:'3세대' },
+    '4': { gl:0.80, nl:0.70, fixedG:{clinic:10000, hospital:10000, general:20000}, fixedN:30000, name:'4세대' }
+  };
+  var TIER_NAME = { clinic:'의원', hospital:'병원', general:'종합·상급병원' };
+  var MODE_NAME = { daein:'대인배상 합의(과실상계)', jason:'자손·자상 처리', none:'자동차보험 미적용' };
+
+  var S = { g:0, n:0, fault:0, care:'in', tier:'clinic', gen:'4', late:0, mode:'daein', deduct:200000 };
+  var R = [];
+  var MAX_RC = 20;
+
+  var CHECKS = [
+    ['1','보험금 청구서','보험사 앱 또는 실손24에서 작성'],
+    ['2','신분증 사본',''],
+    ['3','진료비 계산서·영수증','급여·비급여가 구분된 것'],
+    ['4','진료비 세부산정내역서','치료 항목별 금액 확인용'],
+    ['5','입·통원 확인서 또는 진단서','사고일과 상병명이 보이는 서류'],
+    ['6','자동차보험 처리 내역','지급결의서·합의서, 과실비율이 적힌 자료'],
+    ['7','자손·자상 지급 내역','내 자동차보험에서 받은 금액이 있으면']
+  ];
+
+  function $(id){ return document.getElementById(id); }
+  function num(v){ return Number(String(v==null?'':v).replace(/[^0-9]/g,'')) || 0; }
+  function won(n){ return Math.round(n).toLocaleString('ko-KR'); }
+
+  function silsonPay(G, N, inpatient, tier, gen, late, jagbo){
+    var c = GENS[gen];
+    var out = { pay:0, pg:0, pn:0, rule:'' };
+
+    if (jagbo && (gen === '1' || (gen === '2' && !late))) {
+      var base = inpatient ? (G + N) : Math.max(0, (G + N) - c.fixed[tier]);
+      var p = base * 0.40;
+      var tot = G + N;
+      out.pay = p;
+      out.pg = tot > 0 ? p * (G / tot) : 0;
+      out.pn = tot > 0 ? p * (N / tot) : 0;
+      out.rule = '자동차보험 본인부담분의 40%' + (inpatient ? '' : ' (통원 공제 ' + won(c.fixed[tier]) + '원 차감 후)');
+      return out;
+    }
+
+    if (gen === '4') {
+      if (inpatient) {
+        out.pg = G * c.gl; out.pn = N * c.nl;
+        out.rule = '4세대 입원 · 급여 80% / 비급여 70%';
+      } else {
+        var dG = Math.max(c.fixedG[tier], G * 0.20);
+        var dN = Math.max(c.fixedN, N * 0.30);
+        out.pg = Math.max(0, G - dG); out.pn = Math.max(0, N - dN);
+        out.rule = '4세대 통원(' + TIER_NAME[tier] + ') · 급여 ' + won(c.fixedG[tier]) + '원과 20% 중 큰 금액, 비급여 ' + won(c.fixedN) + '원과 30% 중 큰 금액 공제';
+      }
+      out.pay = out.pg + out.pn;
+      return out;
+    }
+
+    if (inpatient) {
+      out.pg = G * c.gl; out.pn = N * c.nl;
+      out.rule = c.name + ' 입원 · 급여 ' + Math.round(c.gl*100) + '% / 비급여 ' + Math.round(c.nl*100) + '%';
+    } else {
+      var ded = Math.max(c.fixed[tier], G * (1 - c.gl) + N * (1 - c.nl));
+      var total = G + N;
+      var pay = Math.max(0, total - ded);
+      out.pay = pay;
+      out.pg = total > 0 ? pay * (G / total) : 0;
+      out.pn = total > 0 ? pay * (N / total) : 0;
+      out.rule = c.name + ' 통원(' + TIER_NAME[tier] + ') · 공제 ' + won(Math.min(ded, total)) + '원 (정액·정률 중 큰 금액)';
+      return out;
+    }
+    out.pay = out.pg + out.pn;
+    return out;
+  }
+
+  function sumAll(){
+    var g = 0, n = 0;
+    R.forEach(function(r){ g += r.g; n += r.n; });
+    S.g = g; S.n = n;
+    return { g:g, n:n, t:g+n };
+  }
+
+  function calc(){
+    var t = sumAll();
+    var T = t.t, r = S.fault / 100, inpatient = S.care === 'in';
+    var other = 0, mine = 0, sil = { pay:0, pg:0, pn:0, rule:'' };
+
+    if (S.mode === 'daein') {
+      other = T * (1 - r); mine = T * r;
+      sil = silsonPay(S.g * r, S.n * r, inpatient, S.tier, S.gen, S.late, true);
+    } else if (S.mode === 'jason') {
+      mine = Math.min(T, S.deduct); other = T - mine;
+      var share = T > 0 ? mine / T : 0;
+      sil = silsonPay(S.g * share, S.n * share, inpatient, S.tier, S.gen, S.late, true);
+    } else {
+      other = 0; mine = T;
+      sil = silsonPay(S.g, S.n, inpatient, S.tier, S.gen, S.late, false);
+    }
+
+    sil.pay = Math.min(sil.pay, mine);
+    return { T:T, other:other, mine:mine, sil:sil, final:Math.max(0, mine - sil.pay), inpatient:inpatient };
+  }
+
+  function paintSeg(id, attr, val){
+    var box = $(id); if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-' + attr) === String(val)));
+    });
+  }
+  function paintFault(){
+    Array.prototype.forEach.call($('c-chips').querySelectorAll('button'), function(b){
+      b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-fault')) === S.fault));
+    });
+  }
+
+  function render(){
+    var tt = sumAll();
+    var T = tt.t;
+    $('c-total').textContent = won(T) + '원';
+    $('c-split-g').textContent = '급여 ' + won(tt.g) + '원';
+    $('c-split-n').textContent = '비급여 ' + won(tt.n) + '원';
+    R.forEach(function(r, i){
+      var el = document.querySelector('[data-sum="' + i + '"]');
+      if (el) el.textContent = won(r.g + r.n) + '원';
+    });
+    $('c-fault-out').textContent = S.fault + '%';
+    $('c-lg-mine').textContent = S.fault + '%';
+    $('c-lg-other').textContent = (100 - S.fault) + '%';
+    var C = 2 * Math.PI * 53;
+    $('c-arc').setAttribute('stroke-dasharray', (C * S.fault / 100).toFixed(1) + ' ' + C.toFixed(1));
+
+    $('c-tier-row').classList.toggle('is-hidden', S.care !== 'out');
+    $('c-late-row').classList.toggle('is-hidden', S.gen !== '2');
+    $('c-deduct-row').classList.toggle('is-hidden', S.mode !== 'jason');
+
+    $('c-mode-hint').textContent = S.mode === 'daein'
+      ? '상대 대인배상이 치료비를 먼저 지급하고, 합의에서 내 과실 비율만큼 상계됩니다. 그 상계분이 실손 청구 대상입니다.'
+      : (S.mode === 'jason'
+        ? '내 자동차보험 자손·자상으로 처리합니다. 자기부담금과 가입금액 한도 초과분만 내 돈이 됩니다.'
+        : '자동차보험을 쓰지 않고 건강보험으로 진료받은 경우입니다. 병원에 실제로 낸 급여 본인부담금과 비급여가 청구 대상입니다.');
+
+    var res = calc();
+    $('c-out-total').textContent = won(res.T) + '원';
+    $('c-out-other').textContent = won(res.other) + '원';
+    $('c-out-mine').textContent = won(res.mine) + '원';
+    $('c-out-sil').textContent = won(res.sil.pay) + '원';
+    $('c-out-final').innerHTML = won(res.final) + '<small>원</small>';
+
+    $('c-out-other-note').textContent = S.mode === 'daein'
+      ? '대인배상 지급분 (' + (100 - S.fault) + '%)'
+      : (S.mode === 'jason' ? '자손·자상 지급분' : '자동차보험 미적용');
+
+    $('c-out-sil-note').textContent = res.sil.pay > 0
+      ? (res.sil.pg > 0 || res.sil.pn > 0)
+        ? '급여 ' + won(res.sil.pg) + '원 · 비급여 ' + won(res.sil.pn) + '원'
+        : '본인부담의료비 기준'
+      : '청구 대상 금액 없음';
+
+    $('c-basis').textContent = res.T === 0
+      ? '진료비를 입력하면 적용 기준이 표시됩니다.'
+      : MODE_NAME[S.mode] + ' · ' + (res.inpatient ? '입원' : '통원') + ' · ' + res.sil.rule;
+
+    var msg = '';
+    if (res.T > 0 && S.mode === 'daein' && S.fault === 0) {
+      msg = '상대 과실 100% 사고입니다. 자동차보험이 치료비 전액을 부담하므로 실손에서 청구할 본인부담이 남지 않습니다.';
+    } else if (res.T > 0 && S.mode === 'daein' && S.fault > 0 && S.gen !== '1' && S.gen !== '2') {
+      msg = '과실상계로 공제된 ' + won(res.mine) + '원이 실손 청구 대상입니다. 자동차보험 지급 내역과 본인부담 영수증을 함께 내야 심사가 빨리 끝납니다.';
+    } else if (res.T > 0 && (S.gen === '1' || S.gen === '2') && S.mode !== 'none') {
+      msg = '1·2세대는 자동차보험 본인부담분을 40%만 보상합니다. 내 증권의 가입일과 보상 조항을 먼저 확인하세요.';
+    } else if (res.T > 0 && res.mine > 0 && res.sil.pay === 0) {
+      msg = '본인부담금이 통원 공제금액보다 작아 지급액이 없습니다. 다음 통원 영수증과 합산해 청구하는 편이 낫습니다.';
+    }
+    var warn = $('c-warn');
+    warn.textContent = msg;
+    warn.classList.toggle('is-hidden', !msg);
+
+    $('c-stamp').classList.toggle('on', res.sil.pay > 0);
+    $('c-rcpt').textContent = 'NO. ' + String(Math.min(9999, Math.round(res.T / 1000))).padStart(4, '0');
+  }
+
+  function amtInput(el, key){
+    el.addEventListener('input', function(){
+      var d = el.value.replace(/[^0-9]/g, '');
+      if (d !== el.value) el.value = d;
+      S[key] = num(d); render();
+    });
+    el.addEventListener('blur', function(){
+      el.value = S[key] ? won(S[key]) : '';
+      S[key] = num(el.value); render();
+    });
+  }
+
+  function bindSeg(id, attr, key, cast){
+    $(id).addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b) return;
+      S[key] = cast ? cast(b.getAttribute('data-' + attr)) : b.getAttribute('data-' + attr);
+      paintSeg(id, attr, S[key]); render();
+    });
+  }
+
+  /* ── 영수증 목록 ── */
+  function receiptHtml(r, i){
+    var th = r.url
+      ? '<div class="rc-thumb" data-act="zoom" data-i="' + i + '"><img src="' + r.url + '" alt="영수증 ' + (i+1) + ' 사진" /></div>'
+      : '<div class="rc-thumb" data-act="zoom" data-i="' + i + '">📄</div>';
+    return '<div class="rc" data-i="' + i + '">'
+      + '<div class="rc-top">'
+      +   '<span class="rc-no">' + (i+1) + '</span>'
+      +   th
+      +   '<div class="rc-body">'
+      +     '<div class="rline"><label for="c-rc-g-' + i + '">급여</label><span class="lead"></span>'
+      +       '<input class="amt-in" id="c-rc-g-' + i + '" data-f="g" data-i="' + i + '" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="' + (i+1) + '번 영수증 급여" />'
+      +       '<span class="unit">원</span></div>'
+      +     '<div class="rline"><label for="c-rc-n-' + i + '">비급여</label><span class="lead"></span>'
+      +       '<input class="amt-in" id="c-rc-n-' + i + '" data-f="n" data-i="' + i + '" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="' + (i+1) + '번 영수증 비급여" />'
+      +       '<span class="unit">원</span></div>'
+      +   '</div>'
+      +   '<button class="rc-del" type="button" data-act="del" data-i="' + i + '" aria-label="' + (i+1) + '번 영수증 지우기">✕</button>'
+      + '</div>'
+      + '<div class="rc-sum"><span>' + (r.name ? r.name : '영수증 ' + (i+1)) + '</span><b data-sum="' + i + '">' + won(r.g + r.n) + '원</b></div>'
+      + '</div>';
+  }
+
+  function renderList(){
+    $('c-rc-list').innerHTML = R.map(receiptHtml).join('');
+    $('c-rc-count').textContent = R.length + '장';
+    R.forEach(function(r, i){
+      $('c-rc-g-' + i).value = r.g ? won(r.g) : '';
+      $('c-rc-n-' + i).value = r.n ? won(r.n) : '';
+    });
+  }
+
+  function addFiles(files){
+    var list = Array.prototype.slice.call(files || []);
+    if (!list.length) return;
+    var room = MAX_RC - R.length;
+    if (room <= 0) return;
+    list.slice(0, room).forEach(function(f){
+      if (!/^image\//.test(f.type)) return;
+      var item = { g:0, n:0, url:'', name:f.name ? f.name.replace(/\.[^.]+$/, '') : '' };
+      try { item.url = URL.createObjectURL(f); } catch(e){ item.url = ''; }
+      R.push(item);
+    });
+    renderList(); render();
+    var first = R.length - Math.min(list.length, room);
+    var target = $('c-rc-g-' + first);
+    if (target) target.focus();
+  }
+
+  function zoom(i){
+    var r = R[i]; if (!r || !r.url) return;
+    $('c-lb-img').src = r.url;
+    $('c-lb-cap').textContent = (r.name || '영수증 ' + (i+1)) + (r.g + r.n ? ' · ' + won(r.g + r.n) + '원' : '');
+    $('c-lightbox').classList.add('on');
+  }
+  $('c-lb-close').addEventListener('click', function(){ $('c-lightbox').classList.remove('on'); });
+  $('c-lightbox').addEventListener('click', function(e){
+    if (e.target.id !== 'c-lb-img') $('c-lightbox').classList.remove('on');
+  });
+  try {
+    window.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') $('c-lightbox').classList.remove('on');
+    });
+  } catch(e){}
+
+  $('c-rc-list').addEventListener('input', function(e){
+    var el = e.target;
+    if (!el || !el.getAttribute('data-f')) return;
+    var i = Number(el.getAttribute('data-i')), f = el.getAttribute('data-f');
+    var d = el.value.replace(/[^0-9]/g, '');
+    if (d !== el.value) el.value = d;
+    R[i][f] = num(d);
+    render();
+  });
+  $('c-rc-list').addEventListener('blur', function(e){
+    var el = e.target;
+    if (!el || !el.getAttribute('data-f')) return;
+    var i = Number(el.getAttribute('data-i')), f = el.getAttribute('data-f');
+    el.value = R[i][f] ? won(R[i][f]) : '';
+  }, true);
+  $('c-rc-list').addEventListener('click', function(e){
+    var act = e.target.closest('[data-act]');
+    if (!act) return;
+    var i = Number(act.getAttribute('data-i'));
+    if (act.getAttribute('data-act') === 'del'){
+      R.splice(i, 1);
+      if (!R.length) R.push({ g:0, n:0, url:'', name:'' });
+      renderList(); render();
+    } else if (act.getAttribute('data-act') === 'zoom'){
+      zoom(i);
+    }
+  });
+  $('c-rc-file').addEventListener('change', function(){
+    addFiles(this.files);
+    this.value = '';
+  });
+  $('c-rc-add').addEventListener('click', function(){
+    if (R.length >= MAX_RC) return;
+    R.push({ g:0, n:0, url:'', name:'' });
+    renderList(); render();
+    var t = $('c-rc-g-' + (R.length - 1)); if (t) t.focus();
+  });
+
+  amtInput($('c-deduct'), 'deduct');
+
+  $('c-range').addEventListener('input', function(){
+    S.fault = Number(this.value); paintFault(); render();
+  });
+  $('c-chips').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    S.fault = Number(b.getAttribute('data-fault'));
+    $('c-range').value = S.fault; paintFault(); render();
+  });
+
+  bindSeg('c-care', 'care', 'care');
+  bindSeg('c-tier', 'tier', 'tier');
+  bindSeg('c-gen', 'gen', 'gen');
+  bindSeg('c-late', 'late', 'late', function(v){ return v === '1' ? 1 : 0; });
+  bindSeg('c-mode', 'mode', 'mode');
+
+  (function buildChecklist(){
+    var box = $('c-checklist'), html = '';
+    CHECKS.forEach(function(c){
+      html += '<div class="chk" role="checkbox" aria-checked="false" tabindex="0">'
+            + '<span class="box">✓</span><span class="t">' + c[1] + (c[2] ? '<em>' + c[2] + '</em>' : '') + '</span></div>';
+    });
+    box.innerHTML = html;
+    function count(){
+      var n = 0;
+      Array.prototype.forEach.call(box.querySelectorAll('.chk'), function(el){
+        if (el.getAttribute('aria-checked') === 'true') n++;
+      });
+      $('c-chk-count').textContent = n + ' / ' + CHECKS.length;
+    }
+    function toggle(el){
+      el.setAttribute('aria-checked', el.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+      count();
+    }
+    box.addEventListener('click', function(e){
+      var el = e.target.closest('.chk'); if (el) toggle(el);
+    });
+    box.addEventListener('keydown', function(e){
+      if (e.key === ' ' || e.key === 'Enter'){
+        var el = e.target.closest('.chk'); if (el){ e.preventDefault(); toggle(el); }
+      }
+    });
+    count();
+  })();
+
+  R.push({ g:0, n:0, url:'', name:'' });
+  renderList();
+  $('c-deduct').value = won(S.deduct);
+  $('c-range').value = S.fault;
+  paintSeg('c-care', 'care', S.care);
+  paintSeg('c-tier', 'tier', S.tier);
+  paintSeg('c-gen', 'gen', S.gen);
+  paintSeg('c-late', 'late', S.late);
+  paintSeg('c-mode', 'mode', S.mode);
+  paintFault();
+  render();
+})();
+</script>
+
+</body>
+</html>
