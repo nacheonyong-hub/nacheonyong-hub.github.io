@@ -994,7 +994,7 @@
     if (S.gen === 'y'){
       var pharmRows = rows.filter(function(x){ return x.tier === 'pharmacy'; });
       if (pharmRows.length) msg.push('유병자 실손은 약국 처방조제비를 보장하지 않습니다. 약국 영수증 ' + pharmRows.length + '건은 0원으로 계산했습니다.');
-      if (!res.inpatient) msg.push('유병자 실손 통원은 회당 20만원, 연 180회·연간 5천만원 한도이고 급여·비급여를 나누지 않고 합산해 공제합니다.');
+      if (!res.inpatient) msg.push('유병자 실손 통원은 회당 20만원·연 180회 한도이고 급여·비급여를 나누지 않고 합산해 공제합니다.');
       else msg.push('유병자 실손 입원은 같은 질병·상해당 5천만원 한도, 입원 자기부담 연 200만원 초과분 추가 보상, 상급병실료 차액 50% 공제(1일 평균 10만원 한도)가 별도로 적용됩니다.');
     }
     var exBox = $('c-break-ex');
