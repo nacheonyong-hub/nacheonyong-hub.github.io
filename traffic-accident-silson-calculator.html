@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>교통사고 과실비율·실손 청구 계산기 — 과실상계로 낸 치료비, 실손으로 얼마 돌려받나 | 보험재무주치의</title>
-  <meta name="description" content="총 진료비와 내 과실비율을 넣으면 상대 부담, 내 과실 본인부담, 실손 청구 예상액을 세대별 기준(1·2·3·4세대)으로 나눠 계산합니다. 과실상계 후 본인부담의료비만 보상되는 표준약관 구조, 1·2세대 40% 규칙, 통원 공제, 청구 서류까지 정리했습니다." />
+  <title>교통사고 과실비율·실손 청구 계산기 — 1~5세대·유병자 실손 | 보험재무주치의</title>
+  <meta name="description" content="총 진료비와 내 과실비율을 넣으면 상대 부담, 내 과실 본인부담, 실손 청구 예상액을 세대별 기준(1~5세대·유병자)으로 나눠 계산합니다. 진료일마다 공제를 한 번씩 적용하고, 유병자 실손의 30%·최소 공제(통원 2만 원·입원 10만 원)와 회당 20만 원 한도, 약국 처방조제비 미보장까지 반영했습니다." />
   <meta name="author" content="보험재무주치의" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://nacheonyong-hub.github.io/traffic-accident-silson-calculator.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="보험재무주치의" />
-  <meta property="og:title" content="교통사고 과실비율·실손 청구 계산기" />
-  <meta property="og:description" content="과실상계로 내가 부담한 치료비만 실손 청구 대상입니다. 세대별 자기부담률과 통원 공제를 넣어 예상 환급액을 계산해 보세요." />
+  <meta property="og:title" content="교통사고 과실비율·실손 청구 계산기 (1~5세대·유병자)" />
+  <meta property="og:description" content="과실상계로 내가 부담한 치료비만 실손 청구 대상입니다. 세대별 자기부담률과 통원 공제, 유병자 실손의 30% 공제까지 넣어 예상 환급액을 계산해 보세요." />
   <meta property="og:url" content="https://nacheonyong-hub.github.io/traffic-accident-silson-calculator.html" />
   <meta property="og:locale" content="ko_KR" />
   <meta name="twitter:card" content="summary" />
@@ -36,7 +36,7 @@
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Web",
     "inLanguage": "ko-KR",
-    "description": "교통사고 진료비와 과실비율을 입력하면 상대방 부담분, 내 과실 본인부담금, 세대별 실손 청구 예상액, 최종 실제 부담액을 계산합니다.",
+    "description": "교통사고 진료비와 과실비율을 입력하면 상대방 부담분, 내 과실 본인부담금, 1~5세대·유병자 실손 청구 예상액, 최종 실제 부담액을 계산합니다.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
     "publisher": { "@type": "Organization", "name": "보험재무주치의" }
   }
@@ -60,6 +60,11 @@
         "@type": "Question",
         "name": "자손·자상으로 처리했는데 실손 청구도 되나요?",
         "acceptedAnswer": { "@type": "Answer", "text": "자동차보험에서 이미 보상받은 치료비는 실손에서 다시 나오지 않습니다. 자기부담금이나 가입금액 한도를 넘어 직접 낸 금액이 남았을 때만 그 금액을 실손으로 청구할 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "유병자(유병력자) 실손인데 계산기가 다르게 계산하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "세대에서 유병자를 고르면 다르게 계산합니다. 통원은 급여·비급여를 합친 금액에서 30%와 2만 원 중 큰 금액을 빼고 회당 20만 원까지만 인정합니다. 입원은 같은 방식으로 30%와 10만 원 중 큰 금액을 뺩니다. 약국 처방조제비는 보장하지 않아 0원이고, 도수·비급여 주사·비급여 MRI 같은 3대 비급여도 빠집니다." }
       },
       {
         "@type": "Question",
@@ -222,6 +227,34 @@
     .lightbox .x { position: absolute; top: 16px; right: 16px; border: 0; background: rgba(255,255,255,.16); color: #fff;
       width: 40px; height: 40px; border-radius: 50%; font-size: 17px; cursor: pointer; }
 
+    /* 영수증 입력 확장: 진료일·기관·3대비급여·면책 */
+    .rc-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
+    .rc-meta input, .rc-meta select { font: inherit; font-size: 12px; padding: 3px 6px; border: 1px solid var(--line);
+      border-radius: 7px; background: var(--bg-soft); color: var(--ink-2); max-width: 100%; }
+    .rc-meta input[type=date] { width: 132px; }
+    .rc-flags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+    .excl-chip { font: inherit; font-size: 11.5px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--card); color: var(--muted); cursor: pointer; line-height: 1.4; }
+    .excl-chip:hover { border-color: var(--accent); }
+    .excl-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+    .rc-excl { margin-top: 5px; font-size: 11.5px; color: var(--accent); line-height: 1.5; }
+    .amt-in.muted { color: var(--muted); font-weight: 400; }
+
+    /* 날짜별 계산 내역 */
+    .break-box { margin-top: 10px; padding-top: 9px; border-top: 1px dotted var(--line); }
+    .break-h { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px;
+      font-weight: 700; color: var(--muted); letter-spacing: .03em; margin-bottom: 4px; }
+    .break-row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0;
+      font-size: 12px; color: var(--ink-2); }
+    .break-row i { font-style: normal; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px; color: var(--muted); margin-right: 3px; }
+    .break-row b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; white-space: nowrap; }
+    .break-row.zero b { color: var(--muted); font-weight: 400; }
+    .break-f { display: flex; justify-content: space-between; margin-top: 5px; padding-top: 5px;
+      border-top: 1px dotted var(--line); font-size: 12px; font-weight: 700; color: var(--ink-2); }
+    .break-f b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .break-ex { margin-top: 6px; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+
     /* 본문 */
     .article-body .calc-table th { white-space: normal; }
     .legend-note { font-size: 13px; color: var(--muted); margin: -6px 0 18px; }
@@ -256,7 +289,7 @@
       <h1>교통사고 과실비율·실손 청구 계산기</h1>
       <div class="article-meta">
         <span>보험재무주치의</span>
-        <span>2026년 12월 12일</span>
+        <span>2026년 12월 17일</span>
         <span>실손 청구 · 자동차보험</span>
       </div>
       <p class="article-lede">
@@ -283,7 +316,8 @@
             </div>
             <div class="total-line"><span>합계</span><b id="c-total" class="mono">0원</b></div>
             <div class="total-split"><span id="c-split-g">급여 0원</span><span id="c-split-n">비급여 0원</span></div>
-            <p class="cc-hint">영수증 사진은 여러 장 고를 수 있고, 고른 장수만큼 입력칸이 한 장씩 생깁니다. 사진은 브라우저 안에서만 미리보기로 쓰이며 어디로도 전송되지 않습니다. 각 영수증의 급여·비급여 금액을 넣으면 합계로 계산합니다.</p>
+            <div class="total-split is-hidden" id="c-split-excl"><span>면책 제외</span><span id="c-split-excl-n">0원</span></div>
+            <p class="cc-hint">영수증 사진은 여러 장 고를 수 있고, 고른 장수만큼 입력칸이 한 장씩 생깁니다. 사진은 브라우저 안에서만 미리보기로 쓰이며 어디로도 전송되지 않습니다. 각 영수증의 급여·비급여를 넣으면 합계로 계산합니다. 통원은 <b>진료일과 의료기관을 적으면 날짜마다 공제를 한 번씩</b> 적용하고(4·5세대는 같은 날 병원·약국을 합칩니다), 치과·한방·항문질환·제증명료는 면책이라 비급여에서 빠집니다. 약국 처방조제비 영수증은 기관을 ‘약국’으로 고르세요.</p>
           </section>
 
           <section class="cc">
@@ -326,21 +360,40 @@
 
             <div class="frow is-hidden" id="c-tier-row">
               <div class="flb">통원한 의료기관</div>
-              <div class="seg" id="c-tier" style="grid-template-columns:repeat(3,1fr)">
+              <div class="seg" id="c-tier" style="grid-template-columns:repeat(4,1fr)">
                 <button class="chip" type="button" data-tier="clinic">의원</button>
                 <button class="chip" type="button" data-tier="hospital">병원</button>
-                <button class="chip" type="button" data-tier="general">종합·상급</button>
+                <button class="chip" type="button" data-tier="general">종합<small>·상급</small></button>
+                <button class="chip" type="button" data-tier="pharmacy">약국</button>
               </div>
-              <p class="cc-hint">영수증 위쪽에 찍힌 의료기관 종별을 보세요. 간판 이름이 아니라 종별이 공제 기준입니다.</p>
+              <p class="cc-hint">영수증 위쪽에 찍힌 의료기관 종별을 보세요. 간판 이름이 아니라 종별이 공제 기준입니다. 처방조제비 영수증은 ‘약국’을 고르세요(유병자 실손은 약국 미보장).</p>
             </div>
 
             <div class="frow">
               <div class="flb">내 실손 세대</div>
-              <div class="seg" id="c-gen" style="grid-template-columns:repeat(4,1fr)">
+              <div class="seg" id="c-gen" style="grid-template-columns:repeat(3,1fr)">
                 <button class="chip" type="button" data-gen="1">1세대<small>~09.9</small></button>
                 <button class="chip" type="button" data-gen="2">2세대<small>09.10~</small></button>
                 <button class="chip" type="button" data-gen="3">3세대<small>17.4~</small></button>
                 <button class="chip" type="button" data-gen="4">4세대<small>21.7~</small></button>
+                <button class="chip" type="button" data-gen="5">5세대<small>26.5~</small></button>
+                <button class="chip" type="button" data-gen="y" title="유병력자 실손의료보험">유병자<small>30%</small></button>
+              </div>
+              <div class="subf is-hidden" id="c-sev-row">
+                <div class="flb">5세대 비급여 특약</div>
+                <div class="seg" id="c-sev" style="grid-template-columns:1fr 1fr">
+                  <button class="chip" type="button" data-sev="0">비중증<small>(기본)</small></button>
+                  <button class="chip" type="button" data-sev="1">중증·산정특례</button>
+                </div>
+              </div>
+              <div class="subf is-hidden" id="c-nhisrate-row">
+                <div class="flb">건강보험 본인부담률</div>
+                <div class="rline" style="border-bottom:0;padding:0">
+                  <span class="lead"></span>
+                  <input class="amt-in" id="c-nhisrate" type="text" inputmode="numeric" autocomplete="off" placeholder="자동" aria-label="건강보험 본인부담률(%)" />
+                  <span class="unit">%</span>
+                </div>
+                <p class="cc-hint">5세대 통원은 급여분을 건보 본인부담률·20%·최소공제 중 큰 금액으로 뺀다. 비우면 의원 30%·병원 40%·종합 60%로 계산합니다.</p>
               </div>
               <div class="subf is-hidden" id="c-late-row">
                 <div class="flb">2세대 가입 시기</div>
@@ -349,6 +402,7 @@
                   <button class="chip" type="button" data-late="1">2016.1 이후</button>
                 </div>
               </div>
+              <p class="cc-hint" id="c-gen-hint"></p>
             </div>
 
             <div class="frow">
@@ -379,6 +433,12 @@
             <div class="rrow"><span>상대·자동차보험 부담<small id="c-out-other-note">대인배상 지급분</small></span><span class="n" id="c-out-other">0원</span></div>
             <div class="rrow"><span>내 부담 치료비<small>과실상계·자기부담금 등 실제로 내가 낼 돈</small></span><span class="n" id="c-out-mine">0원</span></div>
             <div class="rrow minus"><span>실손 청구 예상액<small id="c-out-sil-note">—</small></span><span class="n" id="c-out-sil">0원</span></div>
+            <div class="break-box is-hidden" id="c-break">
+              <div class="break-h"><b id="c-break-title">날짜별 계산</b><span id="c-break-count"></span></div>
+              <div id="c-break-rows"></div>
+              <div class="break-f"><span>실손 청구 합계</span><b id="c-break-total">0원</b></div>
+              <div class="break-ex is-hidden" id="c-break-ex"></div>
+            </div>
             <div class="rdash"></div>
             <div class="rfinal">
               <span class="lb">최종 실제 부담</span>
@@ -445,10 +505,36 @@
             <tr><td>2세대</td><td>2009.10~2017.3</td><td>급여 90% · 비급여 80%</td><td>의원 1만·병원 1.5만·종합 2만, 약국 8천</td></tr>
             <tr><td>3세대</td><td>2017.4~2021.6</td><td>급여 90% · 비급여 80%(3대 비급여 특약 70%)</td><td>의원 1만·병원 1.5만·종합 2만, 약국 8천</td></tr>
             <tr><td>4세대</td><td>2021.7~</td><td>급여 80% · 비급여 70%</td><td>급여 1만(병·의원)·2만(종합·상급), 비급여 3만</td></tr>
+            <tr><td>5세대</td><td>2026.5~</td><td>급여 80% · 비급여 비중증 50% / 중증·산정특례 70%</td><td>급여는 건보 본인부담률·20%·최소 1만 원 중 큰 금액, 비급여는 비중증 5만 원·50% / 중증 3만 원·30% 중 큰 금액</td></tr>
+            <tr><td>유병자</td><td>2018.4~ (간편심사)</td><td>급여·비급여 합산 MAX(30%, 10만 원)</td><td>급여·비급여 합산 MAX(30%, 2만 원) · 회당 20만 원 · 약국 미보장</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="legend-note">같은 세대 안에서도 표준형·선택형에 따라 비율이 다릅니다. 2015년 9월 이전 2세대는 비급여도 10% 자기부담인 상품이 있고, 1세대는 상품마다 약관이 달라 증권 확인이 먼저입니다.</p>
+      <p class="legend-note">같은 세대 안에서도 표준형·선택형에 따라 비율이 다릅니다. 2015년 9월 이전 2세대는 비급여도 10% 자기부담인 상품이 있고, 1세대는 상품마다 약관이 달라 증권 확인이 먼저입니다. 1·2·3세대 통원 약국(처방조제)은 세대와 상관없이 8천 원을 뺍니다.</p>
+
+      <h2>유병자 실손은 급여·비급여를 합쳐서 30%부터 뺍니다</h2>
+      <p>
+        유병력자 실손의료보험은 2018년 4월부터 팔린 상품입니다. 가입 심사 항목을 3개(3개월 내 입원·수술·치료, 2년 내 입원·수술·7일 이상 치료,
+        5년 내 암)로 줄인 대신 보장 구조가 다릅니다. 첫째, <b>급여와 비급여를 나누지 않고 보장대상의료비로 합쳐서</b> 공제합니다.
+        둘째, <b>처방조제비(약국)는 보장하지 않습니다.</b> 셋째, 비급여 특약 3종(도수·체외충격파·증식치료, 비급여 주사료, 비급여 MRI·MRA)이 없습니다.
+      </p>
+      <div class="table-wrap">
+        <table class="calc-table">
+          <thead>
+            <tr><th>구분</th><th>자기부담</th><th>한도</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>통원(외래)</td><td>보장대상의료비의 30%와 2만 원 중 큰 금액</td><td>회당 20만 원, 연 180회</td></tr>
+            <tr><td>입원</td><td>보장대상의료비의 30%와 10만 원 중 큰 금액</td><td>같은 질병·상해당 5천만 원</td></tr>
+            <tr><td>약국 처방조제비</td><td colspan="2">보장하지 않음(0원)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="legend-note">
+        입원 자기부담이 연 200만 원을 넘으면 초과분을 더 보상하고, 상급병실료 차액은 50%(1일 평균 10만 원 한도)를 따로 보상합니다.
+        계산기에 유병자를 고르면 통원은 회당 20만 원 한도까지, 입원은 합산해서 공제하고, 약국 영수증은 0원으로 처리해 내역에 ‘미보장’으로 표시합니다.
+        가입 시기와 보험사에 따라 자기부담률·한도가 다를 수 있어 증권의 보상 조항을 먼저 확인하는 편이 안전합니다.
+      </p>
 
       <h2>자동차보험 본인부담분의 40% 규칙</h2>
       <p>
@@ -487,6 +573,10 @@
 
       <h2>계산에서 빠지는 것들</h2>
       <ul>
+        <li><b>진료일마다 따로 공제</b> — 통원은 진료일마다 공제를 한 번씩 뺍니다. 여러 날 영수증을 한꺼번에 합쳐 한 번만 빼면 실제보다 많이 받는 것처럼 보입니다. 계산기는 영수증에 적은 진료일로 나눠 계산합니다(4·5세대는 같은 날 병원·약국을 합쳐 1회).</li>
+        <li><b>치과·한방·항문질환·제증명료 비급여</b> — 치과 비급여, 2세대 이후 한방·항문질환 비급여, 전 세대 제증명료는 보상하지 않습니다. 영수증 카드의 칩으로 표시하면 비급여에서 빠집니다.</li>
+        <li><b>약국 처방조제비(유병자)</b> — 유병력자 실손은 외래 진료만 보장하고 처방조제비는 보장하지 않습니다. 계산기에서 기관을 ‘약국’으로 고르면 0원으로 계산합니다.</li>
+        <li><b>3대 비급여 특약(유병자)</b> — 도수·체외충격파·증식치료, 비급여 주사료, 비급여 MRI·MRA는 유병력자 실손에 없는 특약입니다.</li>
         <li><b>한방 비급여</b> — 첩약·약침처럼 한의사 진료로 생긴 비급여는 현행 약관상 실손 비급여 특약에서 보상하지 않습니다.</li>
         <li><b>3대 비급여 한도</b> — 도수치료 연 350만 원·50회, 비급여 주사료 연 250만 원·50회, MRI 연 300만 원 같은 한도가 따로 있습니다.</li>
         <li><b>통원 1회당 한도</b> — 4세대는 1회당 10·15·20만 원 중 가입한 금액까지, 비급여 통원은 연 100회까지입니다.</li>
@@ -509,13 +599,17 @@
           <p>자동차보험에서 이미 보상받은 치료비는 실손에서 다시 나오지 않습니다. 자기부담금이나 가입금액 한도를 넘어 직접 낸 금액이 남았을 때만 그 금액을 청구할 수 있습니다.</p>
         </details>
         <details>
+          <summary>유병자(유병력자) 실손인데 계산기가 다르게 계산하나요?</summary>
+          <p>네, 세대에서 ‘유병자’를 고르면 다르게 계산합니다. 통원은 급여·비급여를 합친 금액에서 30%와 2만 원 중 큰 금액을 빼고 회당 20만 원까지만 인정합니다. 입원은 같은 방식으로 30%와 10만 원 중 큰 금액을 뺍니다. 약국 처방조제비는 보장하지 않아 0원이고, 도수·비급여 주사·비급여 MRI 같은 3대 비급여도 빠집니다.</p>
+        </details>
+        <details>
           <summary>계산기 결과와 실제 지급액이 다른 이유는 무엇인가요?</summary>
           <p>계산기는 표준약관의 자기부담률과 통원 공제만 반영합니다. 실제 지급액은 가입한 약관의 보상 조항, 통원 1회당 한도, 3대 비급여 한도·횟수, 한방 비급여 같은 보상 제외 항목, 병원이 청구한 진료수가의 인정 범위에 따라 달라집니다.</p>
         </details>
       </div>
 
       <div class="disclaimer">
-        <strong>안내</strong> — 이 계산기는 금융감독원 고시 실손의료보험 표준약관의 자기부담률·통원 공제금액을 기준으로 한 참고 도구입니다.
+        <strong>안내</strong> — 이 계산기는 금융감독원 고시 실손의료보험 표준약관의 자기부담률·통원 공제금액과 유병력자 실손의료보험 기준(자기부담 30%, 최소 통원 2만 원·입원 10만 원, 회당 20만 원 한도)을 근거로 한 참고 도구입니다.
         특정 상품의 가입을 권하지 않으며, 지급 여부와 금액은 가입한 상품의 약관과 보험사 심사로 정해집니다.
         과실비율이 다투어지는 중이라면 비율이 확정된 뒤에 정산하는 편이 안전합니다.
       </div>
@@ -527,6 +621,8 @@
           <li>금융위원회 보도자료 — 7월 1일부터 제4세대 실손의료보험이 출시됩니다 (2021.6.29, 자기부담비율·통원 공제금액)</li>
           <li>금융분쟁조정위원회 조정결정 제2020-9호 — 자동차보험 과실상계분에 적용되는 보상비율</li>
           <li>금융위원회·국토교통부 자동차보험 제도개선 (2021.9.30, 경상환자 과실책임주의)</li>
+          <li>금융위원회 보도자료 — 4월부터 ‘유병력자 실손의료보험’이 출시되고, 실손의료보험 끼워팔기가 금지됩니다 (2018.3.30, 자기부담 Max(30%, 통원 2만·입원 10만), 회당 20만 원·연 180회, 처방조제 미보장)</li>
+          <li>손해보험협회 — 유병력자 실손의료보험 상품 안내 (입원·통원 보장한도, 상급병실료 차액 50%)</li>
         </ul>
       </div>
 
@@ -587,17 +683,34 @@
 (function(){
   "use strict";
 
+  /* ───────── 세대별 기준 ───────── */
+  /* 미니앱 '실손·교통사고 계산기'와 같은 기준을 쓴다. */
   var GENS = {
-    '1': { gl:1.00, nl:1.00, fixed:{clinic:5000, hospital:5000, general:5000}, name:'1세대' },
-    '2': { gl:0.90, nl:0.80, fixed:{clinic:10000, hospital:15000, general:20000}, name:'2세대' },
-    '3': { gl:0.90, nl:0.80, fixed:{clinic:10000, hospital:15000, general:20000}, name:'3세대' },
-    '4': { gl:0.80, nl:0.70, fixedG:{clinic:10000, hospital:10000, general:20000}, fixedN:30000, name:'4세대' }
+    '1': { gl:1.00, nl:1.00, fixed:{clinic:5000, hospital:5000, general:5000, pharmacy:5000}, name:'1세대' },
+    '2': { gl:0.90, nl:0.80, fixed:{clinic:10000, hospital:15000, general:20000, pharmacy:8000}, name:'2세대' },
+    '3': { gl:0.90, nl:0.80, fixed:{clinic:10000, hospital:15000, general:20000, pharmacy:8000}, name:'3세대' },
+    '4': { gl:0.80, nl:0.70, fixedG:{clinic:10000, hospital:10000, general:20000, pharmacy:10000}, fixedN:30000, name:'4세대' },
+    /* 5세대(2026.5 출시): 급여 입원 80%, 통원은 건보 본인부담률·20%·최소공제 중 큰 금액을 뺀다.
+       비급여는 비중증(입원 50% / 통원 50%·5만원)과 중증·산정특례(입원 70% / 통원 30%·3만원)로 나뉜다. */
+    '5': { gl:0.80, name:'5세대',
+           fixedG:{clinic:10000, hospital:10000, general:20000, pharmacy:10000},
+           sevDeduct:{normal:0.50, normalMin:50000, severe:0.30, severeMin:30000},
+           sevIn:{normal:0.50, severe:0.70} },
+    /* 유병자 실손(유병력자 실손의료보험, 2018.4 출시): 급여·비급여를 구분하지 않고 합산한
+       보장대상의료비에서 30%와 최소자기부담금(통원 2만·입원 10만) 중 큰 금액을 뺀다.
+       통원은 회당 20만원 한도이고, 처방조제비(약국)와 비급여 특약 3종은 보장하지 않는다. */
+    'y': { gl:1.00, nl:1.00, name:'유병자 실손',
+           fixed:{clinic:20000, hospital:20000, general:20000, pharmacy:0},
+           yDeduct:{outMin:20000, inMin:100000}, yVisitCap:200000, yYearCap:50000000 }
   };
-  var TIER_NAME = { clinic:'의원', hospital:'병원', general:'종합·상급병원' };
+  var NHIS_RATE = { clinic:30, hospital:40, general:60, pharmacy:30 };   /* 5세대 건보 본인부담률 기본값(%) */
+  var TIER_NAME = { clinic:'의원', hospital:'병원', general:'종합·상급병원', pharmacy:'약국' };
   var MODE_NAME = { daein:'대인배상 합의(과실상계)', jason:'자손·자상 처리', none:'자동차보험 미적용' };
+  var EXCL_NAME = { dental:'치과 비급여', oriental:'한방 비급여', anal:'항문질환 비급여', cert:'제증명료' };
+  var SHORT_EXCL = { dental:'치과', oriental:'한방', anal:'항문', cert:'제증명료' };
 
-  var S = { g:0, n:0, fault:0, care:'in', tier:'clinic', gen:'4', late:0, mode:'daein', deduct:200000 };
-  var R = [];
+  var S = { fault:0, care:'in', tier:'clinic', gen:'4', late:0, mode:'daein', deduct:200000, sev:0, nhisRate:0 };
+  var R = [];   /* 영수증: { g, n, special, cert, url, name, date, tier, dental, oriental, anal } */
   var MAX_RC = 20;
 
   var CHECKS = [
@@ -613,79 +726,229 @@
   function $(id){ return document.getElementById(id); }
   function num(v){ return Number(String(v==null?'':v).replace(/[^0-9]/g,'')) || 0; }
   function won(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function dateLabel(d){
+    if (!d) return '날짜 없음';
+    var m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? (m[2] + '.' + m[3]) : String(d);
+  }
 
-  function silsonPay(G, N, inpatient, tier, gen, late, jagbo){
-    var c = GENS[gen];
+  function tierRankOf(t){ return t === 'general' ? 3 : (t === 'hospital' ? 2 : (t === 'clinic' ? 1 : 0)); }
+  /* 통원 정액 공제: 세대·기관별 정액(약국은 처방조제 정액). 미등록 기관은 의원 기준. */
+  function fixedOf(c, tier){
+    return (c.fixed && (c.fixed[tier] || c.fixed.clinic)) || 10000;
+  }
+
+  /* G: 급여 본인부담, N: 일반 비급여(면책·제증명료 뺀 금액), SP: 3대 비급여 */
+  function silsonPay(G, N, SP, inpatient, tier, gen, late, jagbo, nhisRate){
+    var c = GENS[gen] || GENS['4'];
     var out = { pay:0, pg:0, pn:0, rule:'' };
+    G = G || 0; N = N || 0; SP = SP || 0;
+    var Nall = N + SP, tot = G + Nall;
 
+    /* 자동차보험 처리분 + 1·2세대(2015년까지) → 본인부담의 40% */
     if (jagbo && (gen === '1' || (gen === '2' && !late))) {
-      var base = inpatient ? (G + N) : Math.max(0, (G + N) - c.fixed[tier]);
+      var base = inpatient ? tot : Math.max(0, tot - fixedOf(c, tier));
       var p = base * 0.40;
-      var tot = G + N;
       out.pay = p;
       out.pg = tot > 0 ? p * (G / tot) : 0;
-      out.pn = tot > 0 ? p * (N / tot) : 0;
-      out.rule = '자동차보험 본인부담분의 40%' + (inpatient ? '' : ' (통원 공제 ' + won(c.fixed[tier]) + '원 차감 후)');
+      out.pn = tot > 0 ? p * (Nall / tot) : 0;
+      out.rule = '자동차보험 본인부담분의 40%' + (inpatient ? '' : ' (통원 공제 ' + won(fixedOf(c, tier)) + '원 차감 후)');
       return out;
     }
 
+    /* 유병자 실손: 급여·비급여 합산에서 MAX(30%, 통원 2만·입원 10만) 공제, 통원 회당 20만원 한도, 약국 미보장 */
+    if (gen === 'y') {
+      if (!inpatient && tier === 'pharmacy') {
+        out.pay = 0; out.pg = 0; out.pn = 0;
+        out.rule = '유병자 실손 · 약국 처방조제비 미보장(0원)';
+        return out;
+      }
+      /* 3대 비급여(도수·비급여 주사·MRI)는 유병력자 실손 약관의 보장 대상이 아니라 합산에서 뺀다 */
+      var yTot = G + N;
+      var yMin = inpatient ? c.yDeduct.inMin : c.yDeduct.outMin;
+      var yDed = Math.max(yTot * 0.30, yMin);
+      var yPay = Math.max(0, yTot - yDed);
+      if (!inpatient) yPay = Math.min(yPay, c.yVisitCap);
+      out.pay = yPay;
+      out.pg = yTot > 0 ? yPay * (G / yTot) : 0;
+      out.pn = yTot > 0 ? yPay * (N / yTot) : 0;
+      out.rule = inpatient
+        ? '유병자 실손 입원 · 보장대상의료비 ' + won(yTot) + '원에서 ' + won(Math.min(yDed, yTot)) + '원(30%와 10만원 중 큰 금액) 공제'
+        : '유병자 실손 통원(' + TIER_NAME[tier] + ') · 보장대상의료비 ' + won(yTot) + '원에서 ' + won(Math.min(yDed, yTot))
+          + '원(30%와 2만원 중 큰 금액) 공제' + (yPay >= c.yVisitCap ? ' · 회당 20만원 한도 적용' : '');
+      return out;
+    }
+
+    /* 5세대(2026.5 출시) */
+    if (gen === '5') {
+      if (inpatient) {
+        out.pg = G * c.gl;
+        out.pn = Nall * (S.sev ? c.sevIn.severe : c.sevIn.normal);
+        out.rule = '5세대 입원 · 급여 ' + Math.round(c.gl * 100) + '% / 비급여 '
+          + (S.sev ? '중증·산정특례 70%' : '비중증 50%') + ' 보상';
+      } else {
+        var rate = (nhisRate > 0 ? nhisRate : (NHIS_RATE[tier] || 30)) / 100;
+        var minG = c.fixedG[tier] || 10000;
+        out.pg = Math.max(0, G - Math.max(G * rate, G * 0.20, minG));
+        var dRate = S.sev ? c.sevDeduct.severe : c.sevDeduct.normal;
+        var dMin = S.sev ? c.sevDeduct.severeMin : c.sevDeduct.normalMin;
+        out.pn = Math.max(0, Nall - Math.max(Nall * dRate, dMin));
+        out.rule = '5세대 통원(' + TIER_NAME[tier] + ') · 급여는 건보 본인부담률 ' + Math.round(rate * 100) + '%·20%·'
+          + won(minG) + '원 중 큰 금액, 비급여는 ' + (S.sev ? '중증 30%·3만원' : '비중증 50%·5만원') + ' 중 큰 금액 공제';
+      }
+      out.pay = out.pg + out.pn;
+      return out;
+    }
+
+    /* 4세대: 급여·비급여 분리, 통원 공제 각각 적용 */
     if (gen === '4') {
       if (inpatient) {
-        out.pg = G * c.gl; out.pn = N * c.nl;
+        out.pg = G * c.gl; out.pn = Nall * c.nl;
         out.rule = '4세대 입원 · 급여 80% / 비급여 70%';
       } else {
-        var dG = Math.max(c.fixedG[tier], G * 0.20);
-        var dN = Math.max(c.fixedN, N * 0.30);
-        out.pg = Math.max(0, G - dG); out.pn = Math.max(0, N - dN);
+        var dG4 = Math.max(c.fixedG[tier], G * 0.20);
+        var dN4 = Math.max(c.fixedN, Nall * 0.30);
+        out.pg = Math.max(0, G - dG4); out.pn = Math.max(0, Nall - dN4);
         out.rule = '4세대 통원(' + TIER_NAME[tier] + ') · 급여 ' + won(c.fixedG[tier]) + '원과 20% 중 큰 금액, 비급여 ' + won(c.fixedN) + '원과 30% 중 큰 금액 공제';
       }
       out.pay = out.pg + out.pn;
       return out;
     }
 
+    /* 1·2·3세대 */
     if (inpatient) {
-      out.pg = G * c.gl; out.pn = N * c.nl;
-      out.rule = c.name + ' 입원 · 급여 ' + Math.round(c.gl*100) + '% / 비급여 ' + Math.round(c.nl*100) + '%';
-    } else {
-      var ded = Math.max(c.fixed[tier], G * (1 - c.gl) + N * (1 - c.nl));
-      var total = G + N;
-      var pay = Math.max(0, total - ded);
-      out.pay = pay;
-      out.pg = total > 0 ? pay * (G / total) : 0;
-      out.pn = total > 0 ? pay * (N / total) : 0;
-      out.rule = c.name + ' 통원(' + TIER_NAME[tier] + ') · 공제 ' + won(Math.min(ded, total)) + '원 (정액·정률 중 큰 금액)';
+      out.pg = G * c.gl;
+      out.pn = (gen === '3' && SP > 0) ? (N * c.nl + SP * 0.70) : (Nall * c.nl);
+      out.rule = c.name + ' 입원 · 급여 ' + Math.round(c.gl * 100) + '% / 비급여 ' + Math.round(c.nl * 100) + '%'
+        + ((gen === '3' && SP > 0) ? ' (3대 비급여는 70%)' : '');
+      out.pay = out.pg + out.pn;
       return out;
     }
+    var ded = Math.max(fixedOf(c, tier), G * (1 - c.gl) + N * (1 - c.nl));
+    var pay1 = Math.max(0, (G + N) - ded);
+    var tot1 = G + N;
+    out.pg = tot1 > 0 ? pay1 * (G / tot1) : 0;
+    var pn1 = tot1 > 0 ? pay1 * (N / tot1) : 0;
+    var pnSp, ruleSp = '';
+    if (gen === '3' && SP > 0) {
+      /* 3세대 3대 비급여: 통원은 2만원·30% 중 큰 금액 공제 */
+      var dedSp = Math.max(20000, SP * 0.30);
+      pnSp = Math.max(0, SP - dedSp);
+      ruleSp = ' · 3대 비급여 ' + won(dedSp) + '원 공제';
+    } else {
+      pnSp = SP * c.nl;
+    }
+    out.pn = pn1 + pnSp;
     out.pay = out.pg + out.pn;
+    out.rule = c.name + ' 통원(' + TIER_NAME[tier] + ') · 공제 ' + won(Math.min(ded, tot1)) + '원 (정액·정률 중 큰 금액)'
+      + (tier === 'pharmacy' ? ' · 약국 정액 ' + won(fixedOf(c, tier)) + '원 기준' : '') + ruleSp;
     return out;
   }
 
   function sumAll(){
     var g = 0, n = 0;
-    R.forEach(function(r){ g += r.g; n += r.n; });
-    S.g = g; S.n = n;
+    R.forEach(function(r){ g += r.g || 0; n += r.n || 0; });
     return { g:g, n:n, t:g+n };
+  }
+
+  function tierOf(r){ return (r.tier && TIER_NAME[r.tier]) ? r.tier : S.tier; }
+
+  /* ── 면책 항목(치과·한방·항문·제증명료)을 비급여에서 빼고 계산한다 ── */
+  function receiptEff(r){
+    var n = r.n || 0, g = r.g || 0;
+    var certCut = (r.cert > 0 && n > 0) ? Math.min(r.cert, n) : 0;
+    var rest = Math.max(0, n - certCut);
+    var kind = '';
+    if (r.dental) kind = 'dental';
+    else if (r.oriental && S.gen !== '1') kind = 'oriental';
+    else if (r.anal && S.gen !== '1') kind = 'anal';
+    var cut = certCut + (kind ? rest : 0);
+    /* 3대 비급여는 비급여 합계(n)에 이미 들어 있으므로 그중에서만 떼어 낸다(더하지 않는다). */
+    var sp = kind ? 0 : Math.min(num(r.special), rest);
+    var general = kind ? 0 : Math.max(0, rest - sp);
+    return { g:g, n:general, sp:sp, exN:cut, certCut:certCut, kind:kind, rest:(kind ? rest : 0) };
+  }
+
+  /* 통원은 진료일 + 기관종류로 묶는다(4·5세대는 같은 날 병원·약국을 합쳐 1회 공제).
+     날짜가 없는 수기 입력은 한 건씩 따로 본다. */
+  function groupsForCalc(){
+    var map = {}, order = [], out = [];
+    var byDate = (S.gen === '4' || S.gen === '5');
+    R.forEach(function(r, i){
+      if (!(r.g || r.n)) return;
+      var e = receiptEff(r), tier = tierOf(r);
+      var key = r.date ? (byDate ? r.date : (r.date + '|' + tier)) : ('i' + i);
+      if (!map[key]){
+        map[key] = { date:r.date || '', tier:tier, g:0, n:0, sp:0, ex:0, kind:'' };
+        order.push(key);
+      }
+      var grp = map[key];
+      if (tierRankOf(tier) > tierRankOf(grp.tier)) grp.tier = tier;
+      grp.g += e.g; grp.n += e.n; grp.sp += e.sp; grp.ex += e.exN;
+      if (e.kind && !grp.kind) grp.kind = e.kind;
+    });
+    order.forEach(function(k){ out.push(map[k]); });
+    return out;
   }
 
   function calc(){
     var t = sumAll();
     var T = t.t, r = S.fault / 100, inpatient = S.care === 'in';
-    var other = 0, mine = 0, sil = { pay:0, pg:0, pn:0, rule:'' };
+    var other = 0, mine = 0, scale = 1, jagbo = false;
 
-    if (S.mode === 'daein') {
-      other = T * (1 - r); mine = T * r;
-      sil = silsonPay(S.g * r, S.n * r, inpatient, S.tier, S.gen, S.late, true);
-    } else if (S.mode === 'jason') {
-      mine = Math.min(T, S.deduct); other = T - mine;
-      var share = T > 0 ? mine / T : 0;
-      sil = silsonPay(S.g * share, S.n * share, inpatient, S.tier, S.gen, S.late, true);
+    if (S.mode === 'daein'){
+      other = T * (1 - r); mine = T * r; scale = r; jagbo = true;
+    } else if (S.mode === 'jason'){
+      mine = Math.min(T, S.deduct); other = Math.max(0, T - mine);
+      scale = T > 0 ? mine / T : 0; jagbo = true;
     } else {
-      other = 0; mine = T;
-      sil = silsonPay(S.g, S.n, inpatient, S.tier, S.gen, S.late, false);
+      other = 0; mine = T; scale = 1;
     }
 
-    sil.pay = Math.min(sil.pay, mine);
-    return { T:T, other:other, mine:mine, sil:sil, final:Math.max(0, mine - sil.pay), inpatient:inpatient };
+    var groups = groupsForCalc();
+    var sil = { pay:0, pg:0, pn:0, rule:'', rows:[] };
+    var exTotal = 0, claimBase = 0, specialTotal = 0;
+
+    function payFor(G, N, SP, tier){
+      var p = silsonPay(G, N, SP, inpatient, tier, S.gen, S.late, jagbo, S.nhisRate);
+      var pg = Math.round(p.pg) || 0, pn = Math.round(p.pn) || 0;
+      return { pay:pg + pn, pg:pg, pn:pn, rule:p.rule };
+    }
+
+    if (inpatient){
+      var G = 0, N = 0, SP = 0;
+      groups.forEach(function(gr){ G += gr.g; N += gr.n; SP += gr.sp; exTotal += gr.ex; specialTotal += gr.sp; });
+      claimBase = G + N + SP;
+      var one = payFor(G * scale, N * scale, SP * scale, S.tier);
+      sil.pay = one.pay; sil.pg = one.pg; sil.pn = one.pn; sil.rule = one.rule;
+      sil.rows.push({ label:'입원 전체', tier:S.tier, pay:one.pay });
+    } else {
+      groups.forEach(function(gr){
+        var p = payFor(gr.g * scale, gr.n * scale, gr.sp * scale, gr.tier);
+        sil.pay += p.pay; sil.pg += p.pg; sil.pn += p.pn;
+        exTotal += gr.ex; claimBase += gr.g + gr.n + gr.sp; specialTotal += gr.sp;
+        sil.rows.push({ label:gr.date, tier:gr.tier, pay:p.pay, kind:gr.kind, sp:gr.sp, ex:gr.ex });
+        if (!sil.rule) sil.rule = p.rule;
+      });
+    }
+
+    var claimCap = claimBase * scale;
+    if (sil.pay > claimCap) sil.pay = claimCap;
+    var final = Math.max(0, mine - sil.pay);
+    return { T:T, other:other, mine:mine, sil:sil, final:final, r:r, inpatient:inpatient,
+             exTotal:exTotal, specialTotal:specialTotal, groups:groups };
+  }
+
+  function genHint(){
+    if (S.gen === 'y') return '유병자 실손 · 급여·비급여 합산 ' + (S.care === 'out'
+      ? '통원 30%와 2만원 중 큰 금액 공제(회당 20만원 한도)' : '입원 30%와 10만원 중 큰 금액 공제')
+      + ' · 약국 처방조제비 미보장';
+    if (S.gen === '5') return '5세대 · 급여 입원 80% / 통원은 건보 본인부담률·20%·최소공제 중 큰 금액 차감 · 비급여 '
+      + (S.sev ? '중증·산정특례 입원 70% / 통원 30%·3만원' : '비중증 입원 50% / 통원 50%·5만원');
+    if (S.gen === '4') return '4세대 · 급여 80% / 비급여 70% (통원 공제: 급여 1·2만원, 비급여 3만원)';
+    if (S.gen === '1') return '1세대 · 급여·비급여 100% (통원·약국 5천원 공제) · 자동차보험 처리분은 40% 보상';
+    return '급여 90% / 비급여 80% (통원 의원 1만·병원 1.5만·종합 2만, 약국 8천원 공제)'
+      + ((S.gen === '2' && !S.late) ? ' · 자동차보험 처리분은 40% 보상' : '');
   }
 
   function paintSeg(id, attr, val){
@@ -700,16 +963,73 @@
     });
   }
 
+  function renderBreak(res){
+    var box = $('c-break'); if (!box) return;
+    var rows = res.sil.rows || [];
+    var show = res.T > 0 && rows.length > 0;
+    box.classList.toggle('is-hidden', !show);
+    if (!show) return;
+    $('c-break-title').textContent = res.inpatient ? '입원 계산' : '날짜별 계산';
+    var dedCount = rows.length;
+    if (S.gen === 'y') dedCount = rows.filter(function(x){ return x.tier !== 'pharmacy'; }).length;
+    $('c-break-count').textContent = res.inpatient ? '1회 합산 공제'
+      : '영수증 ' + rows.length + '건 · 공제 ' + dedCount + '회';
+    $('c-break-rows').innerHTML = rows.map(function(x){
+      var zero = x.pay <= 0 ? ' zero' : '';
+      var label = res.inpatient ? '전체 합산'
+        : '<i>' + dateLabel(x.label) + '</i>' + (TIER_NAME[x.tier] || '')
+          + (x.kind ? ' · ' + (SHORT_EXCL[x.kind] || '') + ' 면책' : '')
+          + ((S.gen === 'y' && x.tier === 'pharmacy') ? ' · 미보장' : '');
+      return '<div class="break-row' + zero + '"><span>' + label + '</span><b>' + won(x.pay) + '원</b></div>';
+    }).join('');
+    $('c-break-total').textContent = won(res.sil.pay) + '원';
+
+    var msg = [];
+    if (res.exTotal > 0) msg.push('면책 제외 ' + won(res.exTotal) + '원은 청구 대상에서 뺐습니다.');
+    if (res.specialTotal > 0 && S.gen === '3') msg.push('3대 비급여 ' + won(res.specialTotal) + '원은 통원 2만원·30% 중 큰 금액, 입원 70%로 따로 계산했습니다.');
+    if (res.specialTotal > 0 && S.gen === '4') msg.push('3대 비급여 ' + won(res.specialTotal) + '원은 일반 비급여와 같이 3만원·30% 중 큰 금액을 공제했습니다. 연간 한도(도수 350만원·50회, 주사 250만원·50회, MRI 300만원)를 확인하세요.');
+    if (res.specialTotal > 0 && S.gen === '5') msg.push('3대 비급여 ' + won(res.specialTotal) + '원은 ' + (S.sev ? '중증·산정특례 30%·3만원' : '비중증 50%·5만원') + ' 공제로 계산했습니다. 연간 한도(도수 350만원·50회, 주사 250만원·50회, MRI 300만원)를 확인하세요.');
+    if (res.specialTotal > 0 && S.gen === 'y') msg.push('유병자 실손은 도수·체외충격파·증식치료, 비급여 주사료, 비급여 MRI·MRA를 보장하지 않습니다. 3대 비급여 ' + won(res.specialTotal) + '원은 0원으로 계산했습니다.');
+    if (S.gen === '5' && !S.sev) msg.push('비중증 특약은 근골격계 물리치료·도수치료·체외충격파·비급여 주사제를 보장하지 않습니다. 그런 항목이면 중증·산정특례를 고르세요.');
+    if (S.gen === 'y'){
+      var pharmRows = rows.filter(function(x){ return x.tier === 'pharmacy'; });
+      if (pharmRows.length) msg.push('유병자 실손은 약국 처방조제비를 보장하지 않습니다. 약국 영수증 ' + pharmRows.length + '건은 0원으로 계산했습니다.');
+      if (!res.inpatient) msg.push('유병자 실손 통원은 회당 20만원, 연 180회·연간 5천만원 한도이고 급여·비급여를 나누지 않고 합산해 공제합니다.');
+      else msg.push('유병자 실손 입원은 같은 질병·상해당 5천만원 한도, 입원 자기부담 연 200만원 초과분 추가 보상, 상급병실료 차액 50% 공제(1일 평균 10만원 한도)가 별도로 적용됩니다.');
+    }
+    var exBox = $('c-break-ex');
+    exBox.innerHTML = msg.join(' ');
+    exBox.classList.toggle('is-hidden', !msg.length);
+  }
+
   function render(){
     var tt = sumAll();
     var T = tt.t;
     $('c-total').textContent = won(T) + '원';
     $('c-split-g').textContent = '급여 ' + won(tt.g) + '원';
-    $('c-split-n').textContent = '비급여 ' + won(tt.n) + '원';
+    var exSum = 0;
+    R.forEach(function(r){ exSum += receiptEff(r).exN; });
+    $('c-split-n').textContent = '비급여 ' + won(tt.n) + '원' + (exSum > 0 ? ' (면책 ' + won(exSum) + '원 제외)' : '');
+    $('c-split-excl').classList.toggle('is-hidden', exSum <= 0);
+    $('c-split-excl-n').textContent = won(exSum) + '원 제외';
     R.forEach(function(r, i){
       var el = document.querySelector('[data-sum="' + i + '"]');
-      if (el) el.textContent = won(r.g + r.n) + '원';
+      if (el) el.textContent = won((r.g || 0) + (r.n || 0)) + '원';
+      var card = document.querySelector('.rc[data-i="' + i + '"]');
+      if (card){
+        var note = card.querySelector('.rc-excl');
+        if (note){
+          var html = exclNoteHtml(r);
+          note.innerHTML = html;
+          note.style.display = html ? '' : 'none';
+        }
+        Array.prototype.forEach.call(card.querySelectorAll('[data-excl]'), function(b){
+          var k = b.getAttribute('data-excl');
+          b.setAttribute('aria-pressed', r[k] ? 'true' : 'false');
+        });
+      }
     });
+    /* 제증명료 금액을 넣으면 칩이 생기도록 목록을 다시 그린다(포커스가 목록 밖일 때만) */
     var fn = $('c-fault-num');
     if (fn && document.activeElement !== fn) fn.value = String(S.fault);
     $('c-lg-mine').textContent = S.fault + '%';
@@ -719,7 +1039,10 @@
 
     $('c-tier-row').classList.toggle('is-hidden', S.care !== 'out');
     $('c-late-row').classList.toggle('is-hidden', S.gen !== '2');
+    $('c-sev-row').classList.toggle('is-hidden', S.gen !== '5');
+    $('c-nhisrate-row').classList.toggle('is-hidden', S.gen !== '5' || S.care !== 'out');
     $('c-deduct-row').classList.toggle('is-hidden', S.mode !== 'jason');
+    $('c-gen-hint').textContent = genHint();
 
     $('c-mode-hint').textContent = S.mode === 'daein'
       ? '상대 대인배상이 치료비를 먼저 지급하고, 합의에서 내 과실 비율만큼 상계됩니다. 그 상계분이 실손 청구 대상입니다.'
@@ -738,15 +1061,24 @@
       ? '대인배상 지급분 (' + (100 - S.fault) + '%)'
       : (S.mode === 'jason' ? '자손·자상 지급분' : '자동차보험 미적용');
 
-    $('c-out-sil-note').textContent = res.sil.pay > 0
-      ? (res.sil.pg > 0 || res.sil.pn > 0)
-        ? '급여 ' + won(res.sil.pg) + '원 · 비급여 ' + won(res.sil.pn) + '원'
-        : '본인부담의료비 기준'
-      : '청구 대상 금액 없음';
+    var rows = res.sil.rows || [];
+    var onlyPharm = (S.gen === 'y' && !res.inpatient && rows.length > 0)
+      && rows.every(function(x){ return x.tier === 'pharmacy'; });
+    $('c-out-sil-note').textContent = onlyPharm
+      ? '유병자 실손 · 약국 처방조제비 미보장'
+      : (res.sil.pay > 0
+        ? (res.sil.pg > 0 || res.sil.pn > 0)
+          ? '급여 ' + won(res.sil.pg) + '원 · 비급여 ' + won(res.sil.pn) + '원'
+          : '본인부담의료비 기준'
+        : '청구 대상 금액 없음');
 
     $('c-basis').textContent = res.T === 0
       ? '진료비를 입력하면 적용 기준이 표시됩니다.'
-      : MODE_NAME[S.mode] + ' · ' + (res.inpatient ? '입원' : '통원') + ' · ' + res.sil.rule;
+      : MODE_NAME[S.mode] + ' · ' + (res.inpatient ? '입원' : '통원')
+        + ((res.inpatient || rows.length <= 1) ? '' : ' · 날짜별 ' + rows.length + '회 공제')
+        + ' · ' + res.sil.rule;
+
+    renderBreak(res);
 
     var msg = '';
     if (res.T > 0 && S.mode === 'daein' && S.fault === 0) {
@@ -755,7 +1087,7 @@
       msg = '과실상계로 공제된 ' + won(res.mine) + '원이 실손 청구 대상입니다. 자동차보험 지급 내역과 본인부담 영수증을 함께 내야 심사가 빨리 끝납니다.';
     } else if (res.T > 0 && (S.gen === '1' || S.gen === '2') && S.mode !== 'none') {
       msg = '1·2세대는 자동차보험 본인부담분을 40%만 보상합니다. 내 증권의 가입일과 보상 조항을 먼저 확인하세요.';
-    } else if (res.T > 0 && res.mine > 0 && res.sil.pay === 0) {
+    } else if (res.T > 0 && res.mine > 0 && res.sil.pay === 0 && !onlyPharm) {
       msg = '본인부담금이 통원 공제금액보다 작아 지급액이 없습니다. 다음 통원 영수증과 합산해 청구하는 편이 낫습니다.';
     }
     var warn = $('c-warn');
@@ -787,26 +1119,68 @@
   }
 
   /* ── 영수증 목록 ── */
+  function exclChip(kind, label, on, i){
+    return '<button class="excl-chip" type="button" data-excl="' + kind + '" data-i="' + i + '"'
+      + ' aria-pressed="' + (on ? 'true' : 'false') + '">' + label + '</button>';
+  }
+
+  function exclNoteHtml(r){
+    var eff = receiptEff(r);
+    var parts = [];
+    if (eff.certCut > 0) parts.push('제증명료 ' + won(eff.certCut) + '원');
+    if (eff.kind && eff.rest > 0) parts.push(EXCL_NAME[eff.kind] + ' ' + won(eff.rest) + '원');
+    if (!parts.length) return '';
+    return '면책 제외 ' + won(eff.exN) + '원 · ' + parts.join(' · ');
+  }
+
   function receiptHtml(r, i){
     var th = r.url
       ? '<div class="rc-thumb" data-act="zoom" data-i="' + i + '"><img src="' + r.url + '" alt="영수증 ' + (i+1) + ' 사진" /></div>'
       : '<div class="rc-thumb" data-act="zoom" data-i="' + i + '">📄</div>';
+    var eff = receiptEff(r);
+    var nCls = (eff.exN >= (r.n || 0) && (r.n || 0) > 0) ? ' muted' : '';
+    var opts = [['', '기관'], ['clinic','의원'], ['hospital','병원'], ['general','종합·상급'], ['pharmacy','약국']];
+    var tierSel = '<select data-f="tier" data-i="' + i + '" aria-label="' + (i+1) + '번 영수증 의료기관">'
+      + opts.map(function(o){
+          return '<option value="' + o[0] + '"' + ((r.tier || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+        }).join('') + '</select>';
+    var note = exclNoteHtml(r);
     return '<div class="rc" data-i="' + i + '">'
       + '<div class="rc-top">'
       +   '<span class="rc-no">' + (i+1) + '</span>'
       +   th
       +   '<div class="rc-body">'
+      +     '<div class="rc-meta">'
+      +       '<input type="date" data-f="date" data-i="' + i + '" value="' + (r.date || '') + '" aria-label="' + (i+1) + '번 영수증 진료일" />'
+      +       tierSel
+      +     '</div>'
       +     '<div class="rline"><label for="c-rc-g-' + i + '">급여</label><span class="lead"></span>'
       +       '<input class="amt-in" id="c-rc-g-' + i + '" data-f="g" data-i="' + i + '" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="' + (i+1) + '번 영수증 급여" />'
       +       '<span class="unit">원</span></div>'
       +     '<div class="rline"><label for="c-rc-n-' + i + '">비급여</label><span class="lead"></span>'
-      +       '<input class="amt-in" id="c-rc-n-' + i + '" data-f="n" data-i="' + i + '" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="' + (i+1) + '번 영수증 비급여" />'
+      +       '<input class="amt-in' + nCls + '" id="c-rc-n-' + i + '" data-f="n" data-i="' + i + '" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="' + (i+1) + '번 영수증 비급여" />'
       +       '<span class="unit">원</span></div>'
+      +     '<div class="rline"><label for="c-rc-s-' + i + '" title="도수치료·체외충격파·증식치료, 비급여 주사료, 비급여 MRI·MRA">3대비급여</label><span class="lead"></span>'
+      +       '<input class="amt-in" id="c-rc-s-' + i + '" data-f="special" data-i="' + i + '" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="' + (i+1) + '번 영수증 3대 비급여(비급여에 포함된 금액)" />'
+      +       '<span class="unit">원</span></div>'
+      +     '<div class="rline"><label for="c-rc-c-' + i + '">제증명료</label><span class="lead"></span>'
+      +       '<input class="amt-in" id="c-rc-c-' + i + '" data-f="cert" data-i="' + i + '" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="' + (i+1) + '번 영수증 제증명료(비급여에 포함)" />'
+      +       '<span class="unit">원</span></div>'
+      +     '<div class="rc-flags">'
+      +       exclChip('dental', '🦷 치과', r.dental, i)
+      +       exclChip('oriental', '한방', r.oriental, i)
+      +       exclChip('anal', '항문', r.anal, i)
+      +     '</div>'
+      +     '<div class="rc-excl"' + (note ? '' : ' style="display:none"') + '>' + note + '</div>'
       +   '</div>'
       +   '<button class="rc-del" type="button" data-act="del" data-i="' + i + '" aria-label="' + (i+1) + '번 영수증 지우기">✕</button>'
       + '</div>'
-      + '<div class="rc-sum"><span>' + (r.name ? r.name : '영수증 ' + (i+1)) + '</span><b data-sum="' + i + '">' + won(r.g + r.n) + '원</b></div>'
+      + '<div class="rc-sum"><span>' + (r.name ? r.name : '영수증 ' + (i+1)) + '</span><b data-sum="' + i + '">' + won((r.g || 0) + (r.n || 0)) + '원</b></div>'
       + '</div>';
+  }
+
+  function newReceipt(){
+    return { g:0, n:0, special:0, cert:0, url:'', name:'', date:'', tier:'', dental:false, oriental:false, anal:false };
   }
 
   function renderList(){
@@ -815,6 +1189,8 @@
     R.forEach(function(r, i){
       $('c-rc-g-' + i).value = r.g ? won(r.g) : '';
       $('c-rc-n-' + i).value = r.n ? won(r.n) : '';
+      var sp = $('c-rc-s-' + i); if (sp) sp.value = r.special ? won(r.special) : '';
+      var ce = $('c-rc-c-' + i); if (ce) ce.value = r.cert ? won(r.cert) : '';
     });
   }
 
@@ -823,14 +1199,17 @@
     if (!list.length) return;
     var room = MAX_RC - R.length;
     if (room <= 0) return;
+    var added = 0;
     list.slice(0, room).forEach(function(f){
       if (!/^image\//.test(f.type)) return;
-      var item = { g:0, n:0, url:'', name:f.name ? f.name.replace(/\.[^.]+$/, '') : '' };
+      var item = newReceipt();
+      item.name = f.name ? f.name.replace(/\.[^.]+$/, '') : '';
       try { item.url = URL.createObjectURL(f); } catch(e){ item.url = ''; }
-      R.push(item);
+      R.push(item); added++;
     });
+    if (!added) return;
+    var first = R.length - added;
     renderList(); render();
-    var first = R.length - Math.min(list.length, room);
     var target = $('c-rc-g-' + first);
     if (target) target.focus();
   }
@@ -838,7 +1217,7 @@
   function zoom(i){
     var r = R[i]; if (!r || !r.url) return;
     $('c-lb-img').src = r.url;
-    $('c-lb-cap').textContent = (r.name || '영수증 ' + (i+1)) + (r.g + r.n ? ' · ' + won(r.g + r.n) + '원' : '');
+    $('c-lb-cap').textContent = (r.name || '영수증 ' + (i+1)) + (((r.g || 0) + (r.n || 0)) ? ' · ' + won((r.g || 0) + (r.n || 0)) + '원' : '');
     $('c-lightbox').classList.add('on');
   }
   $('c-lb-close').addEventListener('click', function(){ $('c-lightbox').classList.remove('on'); });
@@ -851,28 +1230,46 @@
     });
   } catch(e){}
 
-  $('c-rc-list').addEventListener('input', function(e){
+  function listField(e){
     var el = e.target;
-    if (!el || !el.getAttribute('data-f')) return;
-    var i = Number(el.getAttribute('data-i')), f = el.getAttribute('data-f');
-    var d = el.value.replace(/[^0-9]/g, '');
+    if (!el || !el.getAttribute) return;
+    var f = el.getAttribute('data-f');
+    if (!f) return;
+    var i = Number(el.getAttribute('data-i'));
+    if (!R[i]) return;
+    if (f === 'date'){ R[i].date = el.value || ''; render(); return; }
+    if (f === 'tier'){ R[i].tier = el.value || ''; render(); return; }
+    var d = String(el.value).replace(/[^0-9]/g, '');
     if (d !== el.value) el.value = d;
     R[i][f] = num(d);
     render();
-  });
+  }
+  $('c-rc-list').addEventListener('input', listField);
+  $('c-rc-list').addEventListener('change', listField);
   $('c-rc-list').addEventListener('blur', function(e){
     var el = e.target;
-    if (!el || !el.getAttribute('data-f')) return;
-    var i = Number(el.getAttribute('data-i')), f = el.getAttribute('data-f');
+    if (!el || !el.getAttribute) return;
+    var f = el.getAttribute('data-f');
+    if (f !== 'g' && f !== 'n' && f !== 'special' && f !== 'cert') return;
+    var i = Number(el.getAttribute('data-i'));
+    if (!R[i]) return;
     el.value = R[i][f] ? won(R[i][f]) : '';
   }, true);
   $('c-rc-list').addEventListener('click', function(e){
+    var chip = e.target.closest('[data-excl]');
+    if (chip){
+      var ci = Number(chip.getAttribute('data-i')), ck = chip.getAttribute('data-excl');
+      if (!R[ci]) return;
+      R[ci][ck] = !R[ci][ck];
+      render();
+      return;
+    }
     var act = e.target.closest('[data-act]');
     if (!act) return;
     var i = Number(act.getAttribute('data-i'));
     if (act.getAttribute('data-act') === 'del'){
       R.splice(i, 1);
-      if (!R.length) R.push({ g:0, n:0, url:'', name:'' });
+      if (!R.length) R.push(newReceipt());
       renderList(); render();
     } else if (act.getAttribute('data-act') === 'zoom'){
       zoom(i);
@@ -884,12 +1281,13 @@
   });
   $('c-rc-add').addEventListener('click', function(){
     if (R.length >= MAX_RC) return;
-    R.push({ g:0, n:0, url:'', name:'' });
+    R.push(newReceipt());
     renderList(); render();
     var t = $('c-rc-g-' + (R.length - 1)); if (t) t.focus();
   });
 
   amtInput($('c-deduct'), 'deduct');
+  amtInput($('c-nhisrate'), 'nhisRate');
 
   $('c-range').addEventListener('input', function(){
     S.fault = Number(this.value); paintFault(); render();
@@ -911,6 +1309,7 @@
   bindSeg('c-care', 'care', 'care');
   bindSeg('c-tier', 'tier', 'tier');
   bindSeg('c-gen', 'gen', 'gen');
+  bindSeg('c-sev', 'sev', 'sev', function(v){ return v === '1' ? 1 : 0; });
   bindSeg('c-late', 'late', 'late', function(v){ return v === '1' ? 1 : 0; });
   bindSeg('c-mode', 'mode', 'mode');
 
@@ -943,13 +1342,14 @@
     count();
   })();
 
-  R.push({ g:0, n:0, url:'', name:'' });
+  R.push(newReceipt());
   renderList();
   $('c-deduct').value = won(S.deduct);
   $('c-range').value = S.fault;
   paintSeg('c-care', 'care', S.care);
   paintSeg('c-tier', 'tier', S.tier);
   paintSeg('c-gen', 'gen', S.gen);
+  paintSeg('c-sev', 'sev', S.sev);
   paintSeg('c-late', 'late', S.late);
   paintSeg('c-mode', 'mode', S.mode);
   paintFault();
