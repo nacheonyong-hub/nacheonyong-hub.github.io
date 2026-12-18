@@ -1941,6 +1941,7 @@
   }
 
   function applyRecognized(anchor, recs, doc){
+    var careBefore = S.care;
     var normalized = (recs || []).map(normalizeRec);
     var merged = mergeRecognized(normalized);
     var kept = merged.kept;
@@ -1965,7 +1966,7 @@
     anchor.busy = false; anchor.stage = '';
     renderList(); render();
     if (OCR_CARE_SET) paintSeg('c-care', 'care', S.care);
-    return { kept: kept, dropped: merged.dropped, over: over };
+    return { kept: kept, dropped: merged.dropped, over: over, careSet: (S.care !== careBefore) };
   }
 
   function countPages(doc, kept){
@@ -2134,7 +2135,7 @@
       OCR_Q = [];
       renderList(); render();
       openKeyBox(true);
-      noticeText('자동 인식에는 Gemini API 키가 한 번 필요합니다. 아래 “Gemini API 키” 칸에 키를 넣고 저장하면 바로 읽습니다. (aistudio.google.com/apikey 에서 무료 발급)', 'err');
+      noticeText('자동 인식에는 Gemini API 키가 한 번 필요합니다. 위 “Gemini API 키” 칸에 키를 넣고 저장하면 바로 읽습니다. (aistudio.google.com/apikey 에서 무료 발급)', 'err');
       updateOcrUi();
       return;
     }
@@ -2215,6 +2216,7 @@
           if (out.failed && out.failed.length){
             note += 'PDF ' + out.failed.join(', ') + '페이지는 끝내 읽지 못했습니다. 그 페이지 영수증은 빠져 있으니 다시 올려 주세요. ';
           }
+          if (applied.careSet) note += '영수증의 진료 구분을 보고 ‘계산 조건’의 치료 구분을 ' + (S.care === 'in' ? '입원' : '통원') + '으로 맞췄습니다. ';
           note += '숫자가 다르면 각 영수증 칸에서 바로 고치세요.';
           noticeOpen('<span class="nc-ok">✓ ' + doc.total + '페이지 전체에서 영수증 ' + applied.kept.length + '건을 읽었습니다</span>',
             '<ul class="nc-list">' + list + '</ul><div class="nc-note">' + note + '</div>');
@@ -2233,7 +2235,9 @@
             l2 += '<li><i>' + (k + 1) + '.</i><span>' + (bits2.join(' · ') || '영수증') + '</span><b>' + won(amt2) + '원</b></li>';
           });
           noticeOpen('<span class="nc-ok">✓ 사진에서 영수증 ' + a.kept.length + '건을 읽었습니다</span>',
-            '<ul class="nc-list">' + l2 + '</ul><div class="nc-note">숫자가 다르면 각 영수증 칸에서 바로 고치세요.</div>');
+            '<ul class="nc-list">' + l2 + '</ul><div class="nc-note">'
+            + (a.careSet ? '영수증의 진료 구분을 보고 ‘계산 조건’의 치료 구분을 ' + (S.care === 'in' ? '입원' : '통원') + '으로 맞췄습니다. ' : '')
+            + '숫자가 다르면 각 영수증 칸에서 바로 고치세요.</div>');
         } else {
           var d1 = a.kept[0];
           var head = [];
@@ -2247,7 +2251,9 @@
           var note2 = d1.notes ? escHtml(d1.notes) + ' · ' : '';
           noticeOpen('<span class="nc-ok">✓ 읽었습니다</span> ' + head.join(' · '),
             '<div class="nc-nums">' + nums + '</div>'
-            + '<div class="nc-note">' + note2 + '숫자가 다르면 영수증 칸에서 바로 고치세요.</div>');
+            + '<div class="nc-note">' + note2
+            + (a.careSet ? '영수증의 진료 구분을 보고 ‘계산 조건’의 치료 구분을 ' + (S.care === 'in' ? '입원' : '통원') + '으로 맞췄습니다. ' : '')
+            + '숫자가 다르면 영수증 칸에서 바로 고치세요.</div>');
         }
       }
       end();
