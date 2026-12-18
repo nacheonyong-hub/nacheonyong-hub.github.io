@@ -2028,6 +2028,7 @@
           for (var q = 1; q <= total; q++){
             doc.pages.push({ page: q, state: 'wait', thumb: '', img: '', summary: '', receiptCount: 0 });
           }
+          PDFDOCS = PDFDOCS.filter(function(d){ return d.anchor !== item; });
           PDFDOCS.push(doc);
           renderPdfView();
           item.stage = 'PDF ' + total + '페이지 확인 중…';
@@ -2127,10 +2128,10 @@
     if (R.indexOf(item) < 0) return pumpOcr();
 
     if (!keyGet()){
-      OCR_Q.unshift(job);
-      OCR_PENDING = OCR_Q.slice();
       item.busy = false; item.stage = '';
       item.err = 'Gemini API 키가 필요합니다.';
+      OCR_PENDING = [job].concat(OCR_Q);
+      OCR_Q = [];
       renderList(); render();
       openKeyBox(true);
       noticeText('자동 인식에는 Gemini API 키가 한 번 필요합니다. 아래 “Gemini API 키” 칸에 키를 넣고 저장하면 바로 읽습니다. (aistudio.google.com/apikey 에서 무료 발급)', 'err');
@@ -2142,6 +2143,7 @@
     item.busy = true; item.err = '';
     item.stage = job.isPdf ? 'PDF 준비 중…' : '영수증 읽는 중…';
     renderList(); render();
+    updateOcrUi();
 
     function end(){
       OCR_BUSY = false;
