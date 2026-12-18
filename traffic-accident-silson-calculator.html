@@ -169,9 +169,15 @@
     .rdash { border-top: 1.5px dashed var(--line); margin: 8px 0; }
     .rfinal { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 4px; }
     .rfinal .lb { font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: .03em; }
-    .rfinal .n { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 29px; font-weight: 700;
+    .rfinal .n { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: clamp(28px, 6vw, 32px); font-weight: 700;
       color: var(--brand); letter-spacing: -.03em; line-height: 1.05; }
     .rfinal .n small { font-size: 14px; margin-left: 2px; color: var(--muted); }
+    /* 맨 아래 큰 숫자는 '실손에서 받는 돈' → 초록색으로 강조하고, 내 실제 부담금은 작은 보조 줄로 */
+    .rfinal.get .n { color: var(--accent); }
+    .rfinal.get .lb { color: var(--accent); opacity: .9; }
+    .final-note { margin: 8px 0 0; font-size: 12px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; }
+    .final-note b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; color: var(--ink); }
+    .final-note em { font-style: normal; white-space: nowrap; color: var(--muted); }
     .basis { margin: 12px 0 0; padding: 9px 11px; border-radius: 9px; background: var(--brand-soft); color: var(--brand);
       font-size: 12px; line-height: 1.55; }
     .warnbox { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--warn-bg);
@@ -540,10 +546,11 @@
               <div class="break-ex is-hidden" id="c-break-ex"></div>
             </div>
             <div class="rdash"></div>
-            <div class="rfinal">
-              <span class="lb">최종 실제 부담</span>
+            <div class="rfinal get" id="c-final-row">
+              <span class="lb" id="c-final-lb">실손 최종 수령 예상액</span>
               <span class="n" id="c-out-final">0<small>원</small></span>
             </div>
+            <p class="final-note is-hidden" id="c-final-note"></p>
             <p class="basis" id="c-basis">조건을 입력하면 적용 기준이 표시됩니다.</p>
             <div class="warnbox is-hidden" id="c-warn"></div>
           </section>
@@ -1155,7 +1162,17 @@
     $('c-out-other').textContent = won(res.other) + '원';
     $('c-out-mine').textContent = won(res.mine) + '원';
     $('c-out-sil').textContent = won(res.sil.pay) + '원';
-    $('c-out-final').innerHTML = won(res.final) + '<small>원</small>';
+    /* 맨 아래 큰 숫자 = 사용자가 실손에서 받을 수 있는 돈. 내가 실제로 내는 돈은 작은 줄로 내린다. */
+    $('c-out-final').innerHTML = won(res.sil.pay) + '<small>원</small>';
+    var finalNote = $('c-final-note');
+    if (res.T > 0){
+      finalNote.innerHTML = '총 진료비 <b>' + won(res.T) + '원</b> 중 내 실제 부담금 <b>'
+        + won(res.final) + '원</b> <em>(' + (S.mode === 'none' ? '면책·공제 포함' : '자동차보험·실손 반영 후') + ')</em>';
+      finalNote.classList.remove('is-hidden');
+    } else {
+      finalNote.textContent = '';
+      finalNote.classList.add('is-hidden');
+    }
 
     $('c-out-other-note').textContent = S.mode === 'daein'
       ? '대인배상 지급분 (' + (100 - S.fault) + '%)'
