@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>네이버 블로그 원클릭 복붙 | 보험재무주치의</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23123f6d'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='bold'%3EN%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --navy: #123f6d;
+      --navy-dark: #0b2a4a;
+      --teal: #1e8f83;
+      --bg: #eef2f6;
+      --card: #ffffff;
+      --line: #d7dfe8;
+      --text: #1d2733;
+      --muted: #667585;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, #1b5a8f);
+      color: #fff;
+      padding: 26px 0 24px;
+    }
+    .top h1 { margin: 0 0 6px; font-size: 25px; letter-spacing: -0.4px; }
+    .top p { margin: 0; color: #cfe0f0; font-size: 14px; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+    main.wrap { padding-top: 22px; padding-bottom: 40px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(15, 40, 70, 0.05);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      color: var(--navy-dark);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hint { font-size: 12.5px; color: var(--muted); font-weight: 400; }
+    .field-label { display: block; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    #postSelect {
+      width: 100%;
+      max-width: 640px;
+      font: inherit;
+      font-size: 15.5px;
+      padding: 10px 12px;
+      border: 1.5px solid #b9c8d8;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+    }
+    #postSelect:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+    .quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .quick button {
+      font: inherit;
+      font-size: 12.5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #c3d1df;
+      background: #f6f9fc;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .quick button.is-active { background: var(--navy); color: #fff; border-color: var(--navy); font-weight: 700; }
+    .meta { margin-top: 12px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    .meta b { color: #34465a; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+    .grid .card { margin-bottom: 0; }
+    .grid + .card, .grid + .copy-card { margin-top: 16px; }
+    .titles { list-style: none; margin: 0; padding: 0; }
+    .titles li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed #dfe6ee;
+    }
+    .titles li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .titles .t-text { flex: 1; font-size: 14.5px; line-height: 1.55; color: #1f2d3d; word-break: keep-all; }
+    .titles .t-num {
+      display: inline-block;
+      min-width: 20px;
+      height: 20px;
+      line-height: 20px;
+      text-align: center;
+      border-radius: 50%;
+      background: #e8eff7;
+      color: var(--navy);
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-right: 8px;
+      vertical-align: 1px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-title {
+      background: #eaf3fb;
+      border-color: #b7cfe6;
+      color: var(--navy);
+      font-size: 12.5px;
+      padding: 6px 11px;
+      flex-shrink: 0;
+    }
+    .btn-title:hover { background: #d9e9f8; }
+    .btn-title.is-copied, .btn-ghost.is-copied { background: #e3f6ec; border-color: #7dc79c; color: #146c43; }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      font-size: 17px;
+      padding: 14px 26px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(18, 63, 109, 0.28);
+    }
+    .btn-primary:hover { background: #0e3560; }
+    .btn-primary.is-copied { background: #1a8f55; box-shadow: 0 2px 6px rgba(26, 143, 85, 0.3); }
+    .btn-ghost {
+      background: #f6f9fc;
+      border-color: #b9c8d8;
+      color: var(--navy);
+    }
+    .btn-ghost:hover { background: #eaf1f8; }
+    .dl-row { display: flex; flex-direction: column; gap: 10px; }
+    .dl-row .btn { justify-content: flex-start; padding: 11px 14px; font-size: 14px; }
+    .dl-note { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+    .article-link { margin-top: 14px; padding-top: 12px; border-top: 1px solid #e3e9f0; font-size: 13px; }
+    .article-link span { color: var(--muted); display: block; margin-bottom: 3px; }
+    .article-link a { color: #1d63b8; word-break: break-all; }
+    .copy-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .status { font-size: 13.5px; color: var(--teal); font-weight: 700; min-height: 20px; }
+    .status.is-error { color: #c0392b; }
+    .preview-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .preview-head h2 { margin: 0; }
+    .preview-frame { background: #f7f9fb; border: 1px solid #e0e7ef; border-radius: 10px; padding: 18px; }
+    .preview {
+      background: #fff;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 30px;
+      border: 1px solid #e5eaf0;
+      border-radius: 8px;
+      font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+      overflow-wrap: anywhere;
+    }
+    .preview img.hero { display: block; width: 100%; height: auto; border-radius: 6px; margin: 0 0 22px; }
+    .preview table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14.5px; }
+    .footer { text-align: center; font-size: 12px; color: #8796a6; padding: 0 20px 30px; }
+    .loading-msg { color: var(--muted); font-size: 14px; padding: 8px 0; }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      .preview { padding: 20px 16px; }
+      .top h1 { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>네이버 블로그 원클릭 복붙</h1>
+    <p>회차를 고르고 제목을 복사한 뒤, [본문 전체 복사]를 눌러 네이버 블로그 스마트에디터에 그대로 붙여넣으세요.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <label class="field-label" for="postSelect">회차 선택</label>
+    <select id="postSelect" aria-label="회차 선택"></select>
+    <div class="quick" id="quickList" aria-label="빠른 회차 선택"></div>
+    <div class="meta" id="postMeta"></div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>1. 제목 고르기 <span class="hint">마음에 드는 제목 옆 [제목 복사]를 누르세요</span></h2>
+      <ol id="titleList" class="titles"></ol>
+    </section>
+
+    <section class="card">
+      <h2>2. 이미지 · 영상 저장</h2>
+      <div class="dl-row">
+        <a id="imgDownload" class="btn btn-ghost" href="#" download>🖼 대표 이미지 다운로드</a>
+        <a id="videoDownload" class="btn btn-ghost" href="#" download>🎬 쇼츠 영상 다운로드</a>
+      </div>
+      <p class="dl-note">네이버 블로그 사진·영상은 받은 파일을 스마트에디터에서 직접 올려 주세요. 대표 이미지는 본문 맨 위에 넣으면 됩니다.</p>
+      <div class="article-link">
+        <span>사이트 글 주소 (49초 요약 영상 포함)</span>
+        <a id="articleLink" href="#" target="_blank" rel="noopener"></a>
+      </div>
+    </section>
+  </div>
+
+  <section class="card copy-card">
+    <button id="copyBodyBtn" type="button" class="btn btn-primary">📋 본문 전체 복사 (서식 포함)</button>
+    <button id="copyTagsBtn" type="button" class="btn btn-ghost"># 해시태그만 복사</button>
+    <span id="copyStatus" class="status" role="status" aria-live="polite"></span>
+  </section>
+
+  <section class="card">
+    <div class="preview-head">
+      <h2>3. 본문 미리보기 <span class="hint">아래 서식 그대로 복사됩니다</span></h2>
+      <span class="hint" id="previewStats"></span>
+    </div>
+    <div class="preview-frame">
+      <div id="preview" class="preview"><p class="loading-msg">원고를 불러오는 중…</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">보험재무주치의 · PC 전용 복사 페이지 (검색엔진 제외)</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var state = { posts: [], current: null, parsed: null, html: '', plain: '', timers: {} };
+
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function inline(s) {
+    var t = esc(s);
+    t = t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    t = t.replace(/(https?:\/\/[^\s<>"']+[^\s<>"'.,;:!?)])/g, '<a href="$1" style="color:#1d63b8;text-decoration:underline;">$1</a>');
+    return t;
+  }
+
+  var TOP_KEYS = ['제목 후보', '본문', '참고한 자료', '해시태그', '사이트 글 주소'];
+  function topKeyOf(name) {
+    for (var i = 0; i < TOP_KEYS.length; i++) {
+      if (name.indexOf(TOP_KEYS[i]) === 0) return TOP_KEYS[i];
+    }
+    return null;
+  }
+
+  // 원고 txt를 구역별로 나눈다.
+  function parseManuscript(raw) {
+    var lines = String(raw).replace(/\r\n?/g, '\n').split('\n');
+    var sec = { meta: [], '제목 후보': [], '본문': [], '참고한 자료': [], '해시태그': [], '사이트 글 주소': [] };
+    var cur = 'meta';
+    for (var i = 0; i < lines.length; i++) {
+      var m = lines[i].match(/^■\s*(.+?)\s*$/);
+      if (m && topKeyOf(m[1])) { cur = topKeyOf(m[1]); continue; }
+      sec[cur].push(lines[i]);
+    }
+    var titles = [];
+    sec['제목 후보'].forEach(function (l) {
+      var m = l.match(/^\s*\d+\.\s*(.+?)\s*$/);
+      if (m) titles.push(m[1]);
+    });
+    var hashtags = sec['해시태그'].join(' ').replace(/\s+/g, ' ').trim();
+    var url = '';
+    var urlLabel = '';
+    sec['사이트 글 주소'].forEach(function (l) {
+      var t = l.trim();
+      if (!t) return;
+      if (/^https?:\/\//.test(t)) { if (!url) url = t; }
+      else if (!urlLabel) urlLabel = t;
+    });
+    return { titles: titles, hashtags: hashtags, url: url, urlLabel: urlLabel, body: sec['본문'], ref: sec['참고한 자료'] };
+  }
+
+  function parseTableRows(tlines) {
+    var rows = [];
+    tlines.forEach(function (line) {
+      var cells = line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(function (c) { return c.trim(); });
+      var isSep = cells.every(function (c) { return /^:?-{2,}:?$/.test(c) || c === ''; });
+      if (isSep) return;
+      rows.push(cells);
+    });
+    return rows;
+  }
+
+  var BLOCK_START = /^(■|※\s|\s*[-•]\s+|\s*\d+\.\s+|\s*\|)/;
+
+  // 본문/참고자료 줄을 블록(제목·문단·목록·표·안내문)으로 묶는다.
+  function parseBlocks(lines) {
+    var blocks = [];
+    var i = 0;
+    function isBlank(l) { return !l || !l.trim(); }
+    function startsSpecial(l) { return BLOCK_START.test(l); }
+
+    while (i < lines.length) {
+      var line = lines[i];
+      if (isBlank(line)) { i++; continue; }
+
+      var m = line.match(/^■\s*(.+?)\s*$/);
+      if (m) { blocks.push({ type: 'h2', text: m[1] }); i++; continue; }
+
+      if (/^\s*[-•]\s+/.test(line)) {
+        var ul = [];
+        while (i < lines.length) {
+          if (/^\s*[-•]\s+/.test(lines[i])) {
+            ul.push(lines[i].replace(/^\s*[-•]\s+/, '').trim()); i++;
+          } else if (!isBlank(lines[i]) && !startsSpecial(lines[i]) && ul.length) {
+            ul[ul.length - 1] += ' ' + lines[i].trim(); i++;
+          } else break;
+        }
+        blocks.push({ type: 'ul', items: ul }); continue;
+      }
+
+      if (/^\s*\d+\.\s+/.test(line)) {
+        var ol = [];
+        while (i < lines.length) {
+          if (/^\s*\d+\.\s+/.test(lines[i])) {
+            ol.push(lines[i].replace(/^\s*\d+\.\s+/, '').trim()); i++;
+          } else if (!isBlank(lines[i]) && !startsSpecial(lines[i]) && ol.length) {
+            ol[ol.length - 1] += ' ' + lines[i].trim(); i++;
+          } else break;
+        }
+        blocks.push({ type: 'ol', items: ol }); continue;
+      }
+
+      if (/^\s*\|.*\|\s*$/.test(line)) {
+        var tlines = [];
+        while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) { tlines.push(lines[i]); i++; }
+        var rows = parseTableRows(tlines);
+        if (rows.length) blocks.push({ type: 'table', rows: rows });
+        continue;
+      }
+
+      if (/^※/.test(line)) {
+        var note = line.trim(); i++;
+        while (i < lines.length && !isBlank(lines[i]) && !startsSpecial(lines[i])) { note += ' ' + lines[i].trim(); i++; }
+        blocks.push({ type: 'note', text: note }); continue;
+      }
+
+      var parts = [line.trim()]; i++;
+      while (i < lines.length && !isBlank(lines[i]) && !startsSpecial(lines[i])) { parts.push(lines[i].trim()); i++; }
+      blocks.push({ type: 'p', text: parts.join(' ') });
+    }
+    return blocks;
+  }
+
+  // 네이버 스마트에디터 ONE에 붙여넣을 서식 HTML (인라인 스타일 위주)
+  var S = {
+    h2: 'font-size:21px;font-weight:700;color:#0f2f55;line-height:1.45;letter-spacing:-0.3px;margin:36px 0 12px;',
+    h3: 'font-size:17px;font-weight:700;color:#0f2f55;line-height:1.45;margin:30px 0 10px;',
+    p: 'font-size:16px;line-height:1.85;color:#222222;margin:0 0 14px;word-break:keep-all;',
+    ul: 'margin:4px 0 18px;padding-left:22px;',
+    li: 'font-size:16px;line-height:1.8;color:#222222;margin:0 0 8px;word-break:keep-all;',
+    note: 'font-size:14px;line-height:1.7;color:#4a5a6a;background:#f3f6f9;border-left:4px solid #123f6d;padding:12px 16px;margin:22px 0;word-break:keep-all;',
+    refLi: 'font-size:13px;line-height:1.7;color:#4a5a6a;margin:0 0 7px;word-break:keep-all;',
+    th: 'border:1px solid #b9c8d8;background:#eef3f8;padding:9px 11px;text-align:left;font-weight:700;font-size:14.5px;color:#0f2f55;',
+    td: 'border:1px solid #b9c8d8;padding:9px 11px;vertical-align:top;font-size:14.5px;line-height:1.7;color:#222222;',
+    tags: 'font-size:15px;line-height:1.95;color:#1d63b8;margin:30px 0 12px;word-break:keep-all;',
+    link: 'font-size:14px;line-height:1.75;color:#4a5a6a;margin:14px 0 0;word-break:keep-all;'
+  };
+
+  function blocksToHtmlParts(blocks) {
+    var htmlParts = [];
+    var plainParts = [];
+    blocks.forEach(function (b) {
+      if (b.type === 'h2') {
+        htmlParts.push('<h2 style="' + S.h2 + '">' + inline(b.text) + '</h2>');
+        plainParts.push(b.text);
+      } else if (b.type === 'p') {
+        htmlParts.push('<p style="' + S.p + '">' + inline(b.text) + '</p>');
+        plainParts.push(b.text);
+      } else if (b.type === 'ul') {
+        htmlParts.push('<ul style="' + S.ul + '">' + b.items.map(function (it) {
+          return '<li style="' + S.li + '">' + inline(it) + '</li>';
+        }).join('') + '</ul>');
+        plainParts.push(b.items.map(function (it) { return '- ' + it; }).join('\n'));
+      } else if (b.type === 'ol') {
+        htmlParts.push('<ol style="' + S.ul + '">' + b.items.map(function (it) {
+          return '<li style="' + S.li + '">' + inline(it) + '</li>';
+        }).join('') + '</ol>');
+        plainParts.push(b.items.map(function (it, idx) { return (idx + 1) + '. ' + it; }).join('\n'));
+      } else if (b.type === 'table') {
+        var head = b.rows[0];
+        var bodyRows = b.rows.slice(1);
+        var thead = '<thead><tr>' + head.map(function (c) { return '<th style="' + S.th + '">' + inline(c) + '</th>'; }).join('') + '</tr></thead>';
+        var tbody = '<tbody>' + bodyRows.map(function (r) {
+          return '<tr>' + r.map(function (c) { return '<td style="' + S.td + '">' + inline(c) + '</td>'; }).join('') + '</tr>';
+        }).join('') + '</tbody>';
+        htmlParts.push('<table style="border-collapse:collapse;width:100%;margin:16px 0;border:1px solid #b9c8d8;">' + thead + tbody + '</table>');
+        plainParts.push(b.rows.map(function (r) { return r.join(' | '); }).join('\n'));
+      } else if (b.type === 'note') {
+        htmlParts.push('<p style="' + S.note + '">' + inline(b.text) + '</p>');
+        plainParts.push(b.text);
+      }
+    });
+    return { html: htmlParts.join('\n'), plain: plainParts.join('\n\n') };
+  }
+
+  function buildBodyHtml(post, parsed) {
+    var bodyBlocks = parseBlocks(parsed.body);
+    var bodyParts = blocksToHtmlParts(bodyBlocks);
+    var html = [];
+    var plain = [];
+
+    html.push(bodyParts.html);
+    plain.push(bodyParts.plain);
+
+    if (parsed.ref.some(function (l) { return l.trim(); })) {
+      var refBlocks = parseBlocks(parsed.ref);
+      var refParts = blocksToHtmlParts(refBlocks);
+      html.push('<h3 style="' + S.h3 + '">참고한 자료</h3>\n' + refParts.html);
+      plain.push('참고한 자료\n' + refParts.plain);
+    }
+
+    if (parsed.hashtags) {
+      html.push('<p style="' + S.tags + '">' + esc(parsed.hashtags) + '</p>');
+      plain.push(parsed.hashtags);
+    }
+
+    if (parsed.url) {
+      var label = parsed.urlLabel || '사이트 글 주소';
+      html.push('<p style="' + S.link + '">' + esc(label) + '<br><a href="' + esc(parsed.url) + '" target="_blank" rel="noopener" style="color:#1d63b8;text-decoration:underline;">' + esc(parsed.url) + '</a></p>');
+      plain.push(label + '\n' + parsed.url);
+    }
+
+    return { html: '<div style="font-family:\'Malgun Gothic\',\'맑은 고딕\',\'Apple SD Gothic Neo\',sans-serif;">\n' + html.join('\n') + '\n</div>', plain: plain.join('\n\n') + '\n' };
+  }
+
+  function legacyCopyHtml(html) {
+    var holder = document.createElement('div');
+    holder.innerHTML = html;
+    holder.setAttribute('contenteditable', 'true');
+    holder.style.position = 'fixed';
+    holder.style.left = '-99999px';
+    holder.style.top = '0';
+    holder.style.width = '700px';
+    holder.style.opacity = '0';
+    holder.style.pointerEvents = 'none';
+    holder.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(holder);
+    var sel = window.getSelection();
+    var saved = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+    var range = document.createRange();
+    range.selectNodeContents(holder);
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    sel.removeAllRanges();
+    if (saved) { try { sel.addRange(saved); } catch (e) {} }
+    document.body.removeChild(holder);
+    return ok;
+  }
+
+  function copyRich(html, plain) {
+    if (navigator.clipboard && typeof ClipboardItem !== 'undefined' && navigator.clipboard.write) {
+      var item;
+      try {
+        item = new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([plain], { type: 'text/plain' })
+        });
+      } catch (e) {
+        item = null;
+      }
+      if (item) {
+        return navigator.clipboard.write([item]).then(function () { return true; }).catch(function (err) {
+          console.warn('Clipboard API 실패, execCommand 폴백 사용:', err);
+          return legacyCopyHtml(html);
+        });
+      }
+    }
+    return Promise.resolve(legacyCopyHtml(html));
+  }
+
+  function copyPlain(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () {
+        return legacyCopyText(text);
+      });
+    }
+    return Promise.resolve(legacyCopyText(text));
+  }
+
+  function legacyCopyText(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function flash(btn, copied, failedLabel) {
+    var key = btn.id || btn.getAttribute('data-key');
+    if (!btn.dataset.original) btn.dataset.original = btn.textContent;
+    if (state.timers[key]) clearTimeout(state.timers[key]);
+    btn.textContent = copied ? '✅ 복사됨!' : (failedLabel || '복사 실패');
+    btn.classList.toggle('is-copied', !!copied);
+    state.timers[key] = setTimeout(function () {
+      btn.textContent = btn.dataset.original;
+      btn.classList.remove('is-copied');
+    }, 1900);
+  }
+
+  function setStatus(msg, isError) {
+    var el = document.getElementById('copyStatus');
+    el.textContent = msg || '';
+    el.classList.toggle('is-error', !!isError);
+  }
+
+  function renderSelect(posts) {
+    var sel = document.getElementById('postSelect');
+    var quick = document.getElementById('quickList');
+    sel.innerHTML = '';
+    quick.innerHTML = '';
+    posts.forEach(function (p) {
+      var opt = document.createElement('option');
+      opt.value = String(p.id);
+      opt.textContent = p.label + ' · ' + p.heading + ' (' + p.date + ')';
+      sel.appendChild(opt);
+
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = p.id + '회';
+      b.dataset.id = String(p.id);
+      quick.appendChild(b);
+    });
+    sel.onchange = function () { selectPost(Number(sel.value)); };
+    quick.onclick = function (e) {
+      var btn = e.target.closest('button[data-id]');
+      if (btn) selectPost(Number(btn.dataset.id));
+    };
+  }
+
+  function selectPost(id) {
+    var post = state.posts.filter(function (p) { return p.id === id; })[0] || state.posts[0];
+    if (!post) return;
+    state.current = post;
+    state.parsed = parseManuscript(post.raw);
+    var built = buildBodyHtml(post, state.parsed);
+    state.html = built.html;
+    state.plain = built.plain;
+
+    document.getElementById('postSelect').value = String(post.id);
+    Array.prototype.forEach.call(document.querySelectorAll('#quickList button'), function (b) {
+      b.classList.toggle('is-active', Number(b.dataset.id) === post.id);
+    });
+
+    var parsed = state.parsed;
+    document.getElementById('postMeta').innerHTML =
+      '<span><b>회차</b> ' + esc(post.label) + '</span>' +
+      '<span><b>작성일</b> ' + esc(post.date) + '</span>' +
+      '<span><b>제목 후보</b> ' + parsed.titles.length + '개</span>' +
+      '<span><b>해시태그</b> ' + (parsed.hashtags ? parsed.hashtags.split(/\s+/).length : 0) + '개</span>' +
+      '<span><b>글 주소</b> /articles/' + esc(post.slug) + '.html</span>';
+
+    // 제목 후보
+    var list = document.getElementById('titleList');
+    list.innerHTML = '';
+    parsed.titles.forEach(function (t, idx) {
+      var li = document.createElement('li');
+      var span = document.createElement('span');
+      span.className = 't-text';
+      var num = document.createElement('span');
+      num.className = 't-num';
+      num.textContent = String(idx + 1);
+      span.appendChild(num);
+      span.appendChild(document.createTextNode(t));
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-title';
+      btn.textContent = '제목 복사';
+      btn.setAttribute('data-key', 'title-' + idx);
+      btn.setAttribute('data-title', t);
+      btn.addEventListener('click', function () {
+        copyPlain(t).then(function (ok) {
+          flash(btn, ok, '복사 실패 — 직접 선택해서 복사하세요');
+          setStatus(ok ? '제목이 복사되었습니다. 네이버 블로그 제목 칸에 붙여넣으세요.' : '제목 복사에 실패했습니다.', !ok);
+        });
+      });
+      li.appendChild(span);
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+
+    // 다운로드 링크
+    var img = document.getElementById('imgDownload');
+    img.href = post.image;
+    img.setAttribute('download', post.imageFileName || (post.slug + '.png'));
+    var vid = document.getElementById('videoDownload');
+    vid.href = post.video;
+    vid.setAttribute('download', post.videoFileName || (post.slug + '.mp4'));
+
+    var link = document.getElementById('articleLink');
+    link.href = post.articleUrl;
+    link.textContent = post.articleUrl;
+
+    // 미리보기 (대표 이미지 + 서식 본문)
+    var preview = document.getElementById('preview');
+    preview.innerHTML = '<img class="hero" src="' + esc(post.image) + '" alt="' + esc(post.label) + ' 대표 이미지" loading="lazy" />' + state.html;
+    document.getElementById('previewStats').textContent = '본문 ' + state.plain.replace(/\s/g, '').length.toLocaleString() + '자 · 표 ' + (state.html.match(/<table/g) || []).length + '개 · 소제목 ' + (state.html.match(/<h2/g) || []).length + '개';
+    setStatus('');
+  }
+
+  function bindCopyButtons() {
+    var bodyBtn = document.getElementById('copyBodyBtn');
+    bodyBtn.addEventListener('click', function () {
+      if (!state.current) return;
+      copyRich(state.html, state.plain).then(function (ok) {
+        flash(bodyBtn, ok, '복사 실패 — 아래 미리보기를 드래그해 복사하세요');
+        setStatus(ok ? '본문 서식이 복사되었습니다. 네이버 스마트에디터에 Ctrl+V로 붙여넣으세요.' : '본문 복사에 실패했습니다. 미리보기를 직접 선택해 복사해 주세요.', !ok);
+      });
+    });
+
+    var tagsBtn = document.getElementById('copyTagsBtn');
+    tagsBtn.addEventListener('click', function () {
+      if (!state.parsed) return;
+      copyPlain(state.parsed.hashtags).then(function (ok) {
+        flash(tagsBtn, ok, '복사 실패');
+        setStatus(ok ? '해시태그가 복사되었습니다. 본문 맨 아래에 붙여넣으세요.' : '해시태그 복사에 실패했습니다.', !ok);
+      });
+    });
+  }
+
+  function init() {
+    bindCopyButtons();
+    fetch('posts.json', { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var posts = (data.posts || []).slice().sort(function (a, b) { return b.id - a.id; });
+        if (!posts.length) throw new Error('수록된 원고가 없습니다.');
+        state.posts = posts;
+        renderSelect(posts);
+        selectPost(posts[0].id);
+      })
+      .catch(function (err) {
+        console.error(err);
+        document.getElementById('preview').innerHTML = '<p class="loading-msg">원고(posts.json)를 불러오지 못했습니다: ' + esc(err.message) + '</p>';
+      });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
