@@ -280,9 +280,14 @@
     var lines = String(raw).replace(/\r\n?/g, '\n').split('\n');
     var sec = { meta: [], '제목 후보': [], '본문': [], '참고한 자료': [], '해시태그': [], '사이트 글 주소': [] };
     var cur = 'meta';
+    var urlSuffix = '';
     for (var i = 0; i < lines.length; i++) {
       var m = lines[i].match(/^■\s*(.+?)\s*$/);
-      if (m && topKeyOf(m[1])) { cur = topKeyOf(m[1]); continue; }
+      if (m && topKeyOf(m[1])) {
+        cur = topKeyOf(m[1]);
+        if (cur === '사이트 글 주소') urlSuffix = m[1].slice(cur.length).trim();
+        continue;
+      }
       sec[cur].push(lines[i]);
     }
     var titles = [];
@@ -299,6 +304,7 @@
       if (/^https?:\/\//.test(t)) { if (!url) url = t; }
       else if (!urlLabel) urlLabel = t;
     });
+    if (!urlLabel) urlLabel = urlSuffix ? ('사이트 글 주소 ' + urlSuffix) : '사이트 글 주소';
     return { titles: titles, hashtags: hashtags, url: url, urlLabel: urlLabel, body: sec['본문'], ref: sec['참고한 자료'] };
   }
 
