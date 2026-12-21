@@ -1438,7 +1438,8 @@
   var PDF_MAX_BYTES = 30 * 1024 * 1024;   /* 브라우저에서 직접 읽으므로 넉넉히 */
   var PDF_BATCH = 3;                      /* 한 번에 읽는 페이지 수 */
   var PDF_LONG_SIDE = 1100;               /* 페이지 이미지 긴 변(px) */
-  var IMG_LONG_SIDE = 1024;
+  var IMG_LONG_SIDE = 1400;
+  var IMG_MAX_CHARS = 260000;   /* 사진 한 장 base64 상한(꼬마 글씨까지 읽히도록 1400px·고화질 유지) */
   /* 모델 이름은 시간이 지나면 바뀐다. 404·400이면 다음 모델로 넘어간다.
      2026-12-18 확인: 2.5-flash 계열은 404, 아래 넷은 정상 동작. */
   var OCR_MODELS = [
@@ -1455,6 +1456,7 @@
 
 읽을 범위:
 - PDF 배치 호출이면 "이번 배치는 PDF 전체 N페이지 중 A~B페이지다"라는 안내가 함께 온다. 페이지 번호는 PDF 전체 기준의 절대 번호다.
+- 사진 여러 장 배치면 "사진 N장을 한 번에 보냈다"는 안내와 함께 [사진 1], [사진 2] … 표시 순서로 이미지가 온다. 사진 1부터 차례로 함께 보고, 각 receipt 의 page 에는 그 영수증이 나온 사진 번호(1부터)를 적는다. 서로 다른 진료 건이면 receipts 배열에 따로 담고, 1/2쪽·2/2쪽처럼 이어지는 한 진료 건이면 하나의 receipt 로 합친다.
 - 사진 한 장이면 그 사진 전체가 범위다.
 
 먼저 서류 종류를 구분해 page_kind 에 적는다. 서식 맨 위의 제목을 가장 먼저 확인한다:
@@ -1462,7 +1464,7 @@
 - page_kind "detail_statement" — '진료비 세부산정내역(서)'. 항목을 줄줄이 나열한 내역서다. 이 서식의 '총액'·'계' 칸에는 공단부담금이 섞여 있어 환자부담이 아니다.
 - page_kind "prescription" — 처방전.
 - page_kind "other" — 진단서, 소견서, 안내문, 약관, 빈 페이지.
-스캔한 PDF는 페이지가 90도 돌아가 있을 수 있다. 글자가 옆으로 누워 있으면 바로 세워서 읽고, 표 맨 위의 서식 이름으로 page_kind 를 정한다. 회전한 표에서 열을 잘못 짝지어 '진료비 총액'이나 '공단부담금'을 본인부담금으로 읽지 않는다.
+스캔한 PDF·사진은 페이지가 90도·180도(거꾸로)·270도 회전되어 있을 수 있다. 글자와 표가 옆으로 누워 있거나 거꾸로 보이면 글자 방향을 바로잡아(머릿속으로 회전해) 읽고, 표 맨 위의 서식 이름으로 page_kind 를 정한다. 회전한 표에서 열을 잘못 짝지어 '진료비 총액'이나 '공단부담금'을 본인부담금으로 읽지 않는다.
 
 여러 영수증 처리(가장 중요):
 - 이번 범위 안에 서로 다른 진료비 계산서·영수증이 여러 건 있으면(날짜·요양기관·금액이 다른 건, 또는 같은 병원이라도 진료일·금액이 다른 건) 하나만 고르지 말고 전부 receipts 배열에 담는다. 절대 하나로 합치지 않는다.
@@ -1471,6 +1473,13 @@
 - 세부산정내역서(page_kind "detail_statement")는 이렇게 처리한다:
   * 같은 진료의 진료비 계산서·영수증이 이번에 함께 보낸 페이지들 안에 있으면, 세부산정내역서는 receipts 에 넣지 않는다(금액을 이중으로 더하면 안 된다). page_summaries 에만 "세부산정내역서(계산서와 짝)"라고 적는다.
   * 계산서·영수증이 이번 페이지들 안에 없을 때만 세부산정내역서 하나를 receipts 에 넣는다. 이때도 page_kind 는 "detail_statement", is_detail_statement 는 true 로 하고, 금액은 아래 '세부산정내역서 단독' 규칙대로 적는다.
+  * '[별지 제1호 서식] 진료비 세부산정내역'은 1/2쪽·2/2쪽처럼 여러 장으로 나뉘어 있을 수 있다. 사진이나 PDF 페이지가 여러 장이면 사진(페이지)마다 따로 receipt 를 만들지 말고 한 진료 건으로 합쳐서 receipt 하나로 읽는다: 1/2쪽의 항목별 내역(항목명·코드·금액·횟수·총액, 급여 일부본인부담 본인부담금·공단부담금, 급여 전액본인부담, 비급여 칸)과 진료과·제증명료·3대비급여 내역, 2/2쪽(마지막 쪽)의 합계 줄·요양기관 명칭·요양기관 종류·진료기간을 하나로 합친다. 합쳐진 receipt 의 page 에는 1/2쪽이 나온 사진 번호를 적는다.
+  * 2/2쪽처럼 표 머리글(열 이름) 없이 표만 이어지는 쪽에는 아래쪽에 '계 / 끝처리 조정금액 / 합계' 세 줄(또는 '계'·'합계' 두 줄)이 있고, 금액 칸은 왼쪽부터 [총액 | 급여 일부본인부담 본인부담금 | 급여 일부본인부담 공단부담금 | 급여 전액본인부담 | 비급여] 다섯 칸이다. 표준 [별지 제1호 서식]의 오른쪽 금액 열과 같은 순서다.
+    - 세 줄 중 맨 아래 '합계' 줄만 값으로 쓴다. '계' 줄은 끝처리 조정 전 금액이므로 읽지 말고 무시한다('합계' 줄이 없을 때만 '계' 줄을 쓴다). '끝처리 조정금액' 줄도 금액으로 쓰지 않는다.
+    - '합계' 줄의 1번째 칸 '총액'은 clinic_total(진료비 총액), 3번째 칸 '공단부담금'은 nhis_gongdan 이다. clinic_total 도 nhis_gongdan 도 반드시 '합계' 줄에서 읽고 '계' 줄 금액은 쓰지 않는다. 둘 다 환자가 낸 돈이 아니므로 covered_self 에 절대 넣지 않는다.
+    - covered_self = 2번째 칸 '일부본인부담 본인부담금' + 4번째 칸 '전액본인부담' 이다. 4번째 칸이 0이 아니면 반드시 더한다(예: 47,900 + 1,770 = 49,670). non_covered = 5번째 칸 '비급여' 다. total_paid = covered_self + non_covered.
+  * 1/2쪽 항목 중 '사본 (진료기록, 진단서, 소견서, 기타 서류)', '진단서', '소견서', '의무기록사본' 같은 제증명료가 있으면 그 금액을 cert_fee 에 적는다(이 금액은 비급여 합계에 들어 있다).
+  * 진료일(visit_date)은 마지막 쪽 '진료기간'에서, 요양기관 명칭은 마지막 쪽 '요양기관 명칭'에서, 요양기관 종류가 '의원급'이면 institution_type 은 "clinic" 으로, 진료과·입원/외래는 1/2쪽 머리에서 읽는다.
 - 처방전·진단서·안내문(page_kind "prescription"/"other")은 절대 receipts 에 넣지 않는다. page_summaries 에만 적는다.
 - 같은 영수증을 두 번 넣지 않는다.
 
@@ -1518,10 +1527,10 @@
 - (A) 의 clinic_total = '진료비 총액'(⑤, ①+②+③+④) 또는 '㉮ 진료비 총액'. 급여 본인부담·공단부담·비급여를 다 더한 금액이다. 검산용으로만 쓰고 covered_self 에는 절대 넣지 않는다. 모르면 0.
 - (A) 의 nhis_gongdan = '공단부담금' 칸(② 또는 급여의 공단부담금 합계). 환자가 낸 돈이 아니라 건강보험공단이 낸 금액이다. covered_self 에 넣지 않는다. 없으면 0.
 - covered_self + non_covered 는 반드시 total_paid 와 같아야 한다. 계산이 맞지 않으면 total_paid 와 non_covered 를 다시 확인하고 covered_self = total_paid − non_covered 로 맞춘다.
-- cert_fee = 비급여 항목 중 '제증명료'(진단서·소견서·의무기록사본 등 발급 수수료). 비급여 합계에 들어 있으면 그 금액을 적고, 없으면 0.
+- cert_fee = 비급여 항목 중 '제증명료'(진단서·소견서·의무기록사본·'사본 (진료기록, 진단서, 소견서, 기타 서류)' 등 발급 수수료). 비급여 합계에 들어 있으면 그 금액을 적고, 없으면 0.
 - 그 밖의 서식이면 covered_self = 서식 아래쪽 합계 줄의 '일부본인부담 본인부담금 합계 ①' + '전액본인부담 ③'. 항목별 칸을 각각 더하지 말고 합계 ①·③에 적힌 숫자를 그대로 쓴다. ③이 비어 있으면 0으로 더한다.
 - total_paid = '환자부담 총액', 없으면 '납부할 금액', 없으면 '납부한 금액 합계(카드+현금)' 또는 '수납 금액'. 그것도 없으면 covered_self + non_covered.
-- 세부산정내역서 단독인 경우(계산서·영수증이 함께 없을 때): '비급여' 칸의 금액을 모두 더해 non_covered 에, '급여'의 본인부담금 칸을 모두 더해 covered_self 에 넣고, total_paid 는 그 둘의 합으로 한다. 공단부담금 칸과 '총액' 칸은 쓰지 않는다. 그중 도수치료·체외충격파·증식치료·비급여 주사·비급여 MRI·MRA 항목의 합은 special_non_covered 에도 적는다. notes 에 "세부산정내역서"라고 적고 is_detail_statement 를 true 로 한다.
+- 세부산정내역서 단독인 경우(계산서·영수증이 함께 없을 때): 마지막 쪽 표 아래에 '계 / 끝처리 조정금액 / 합계' 줄이 있으면 맨 아래 '합계' 줄만 읽는다('계' 줄과 '끝처리 조정금액' 줄은 무시한다). 그 '합계' 줄의 칸 순서는 왼쪽부터 [총액 | 일부본인부담 본인부담금 | 공단부담금 | 전액본인부담 | 비급여] 이고, covered_self = '일부본인부담 본인부담금' + '전액본인부담'(전액본인부담이 0이 아니면 반드시 더한다), non_covered = '비급여', clinic_total = '총액', nhis_gongdan = '공단부담금' 으로 적는다. 합계 줄이 없으면 1/2쪽 항목별 칸에서 급여 본인부담금(일부본인부담 본인부담금 + 전액본인부담)을 모두 더해 covered_self 에, '비급여' 칸을 모두 더해 non_covered 에 넣는다. 어느 경우든 total_paid = covered_self + non_covered 로 한다. 공단부담금 칸과 '총액' 칸은 covered_self·non_covered 에 넣지 않는다. 그중 도수치료·체외충격파·증식치료·비급여 주사·비급여 MRI·MRA 항목의 합은 special_non_covered 에도 적는다. notes 에 "세부산정내역서"라고 적고 is_detail_statement 를 true 로 한다.
 - 금액은 쉼표·원 표시 없이 숫자만(예: 46600).
 - 약국 영수증은 covered_self 에 '본인부담금' 또는 '급여' 중 환자가 낸 금액, non_covered 에 비급여(전액본인부담 조제료 등)를 넣는다.
 - 기관 이름에 '약국'이 들어 있으면 doc_type 과 institution_type 을 "pharmacy" 로 적는다(처방조제 약국 영수증).
@@ -1540,6 +1549,9 @@
 `;
 
   var OCR_Q = [];          /* 대기 중인 파일 작업 { file, item, isPdf } */
+  var IMG_BATCH = 3;       /* 사진은 한 번에 최대 3장을 묶어 한 호출로 읽는다(1/2쪽·2/2쪽 이어짐) */
+  var IMG_HOLD_MS = 220;   /* 사진을 한 장씩 고르거나 연달아 올릴 때 잠시 모으는 시간 */
+  var OCR_HOLD_T = null;
   var OCR_BUSY = false;
   var OCR_PENDING = null;  /* 키가 없어 멈춘 작업(안내용) */
   var OCR_CARE_SET = false;
@@ -1685,7 +1697,7 @@
     });
   }
 
-  /* ── 사진 줄이기: 긴 변 1024px JPEG, base64 150KB 이하 ── */
+  /* ── 사진 줄이기: 긴 변 1400px JPEG, base64 260KB 이하 ── */
   function shrinkImage(file, cb){
     var objUrl = '';
     try { objUrl = URL.createObjectURL(file); } catch(e){ return cb(''); }
@@ -1705,16 +1717,16 @@
         var ctx = canvas.getContext('2d');
         var scale = Math.min(1, IMG_LONG_SIDE / Math.max(w0, h0));
         var q = 0.72, data = '';
-        for (var k = 0; k < 14; k++){
+        for (var k = 0; k < 20; k++){
           canvas.width = Math.max(32, Math.round(w0 * scale));
           canvas.height = Math.max(32, Math.round(h0 * scale));
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           data = canvas.toDataURL('image/jpeg', q) || '';
-          if (data.length <= 150000) break;
-          if (q > 0.5) q = Math.max(0.5, q - 0.1);
-          else scale *= 0.82;
+          if (data.length <= IMG_MAX_CHARS) break;
+          if (q > 0.45) q = Math.max(0.45, q - 0.07);
+          else scale *= 0.9;
         }
         finish(String(data).replace(/^data:image\/[a-z]+;base64,/, ''));
       } catch(e){ finish(''); }
@@ -2108,19 +2120,45 @@
     });
   }
 
-  function runImageJob(job, cb){
-    shrinkImage(job.file, function(b64){
-      if (!b64) return cb({ code: 'read' });
-      var parts = [
-        { text: PROMPT },
-        { text: '사진 한 장이다. 이 사진 전체가 읽을 범위다.' },
-        { inline_data: { mime_type: 'image/jpeg', data: b64 } }
-      ];
-      gmJSON(parts, { maxTokens: 2048, timeout: 90000 }, function(err, j){
-        if (err) return cb({ code: err.code, msg: err.msg });
-        var recs = (j.receipts && j.receipts.length) ? j.receipts : (j.receipt ? [j.receipt] : []);
-        cb(null, { doc: null, recs: recs, failed: [] });
+  /* 사진 1~N장(최대 IMG_BATCH)을 한 번의 Gemini 호출로 묶어 보낸다. */
+  function runImageBatch(jobs, cb){
+    var n = jobs.length;
+    var intro = (n > 1)
+      ? ('사진 ' + n + '장을 한 번에 보냈다. [사진 1]부터 [사진 ' + n + ']까지 차례로 이어지는 서류일 수 있으니 함께 보고 읽어라. 1/2쪽·2/2쪽처럼 한 진료 건이 여러 사진으로 나뉘어 있으면 하나의 receipt 로 합쳐서 읽고, 서로 다른 진료 건이면 receipts 배열에 따로 담아라. 각 receipt 의 page 에는 그 영수증이 나온 사진 번호(1부터)를 적어라.')
+      : '사진 한 장이다. 이 사진 전체가 읽을 범위다. 사진이 90도·180도·270도 돌아가 있어도 글자 방향을 바로잡아 읽어라.';
+    var parts = [ { text: PROMPT }, { text: intro } ];
+    var b64s = new Array(n), done = 0, failed = false;
+    jobs.forEach(function(job, idx){
+      shrinkImage(job.file, function(b64){
+        if (failed) return;
+        if (!b64){ failed = true; return cb({ code: 'read' }); }
+        b64s[idx] = b64;
+        done++;
+        if (done < n) return;
+        for (var i = 0; i < n; i++){
+          parts.push({ text: '[사진 ' + (i + 1) + ']' });
+          parts.push({ inline_data: { mime_type: 'image/jpeg', data: b64s[i] } });
+        }
+        gmJSON(parts, { maxTokens: 4096, timeout: 120000 }, function(err, j){
+          if (err) return cb({ code: err.code, msg: err.msg });
+          var recs = (j.receipts && j.receipts.length) ? j.receipts : (j.receipt ? [j.receipt] : []);
+          cb(null, { doc: null, recs: recs, failed: [] });
+        });
       });
+    });
+  }
+
+  /* 사진 배치 결과의 page(사진 번호)에 맞춰 새로 생긴 영수증 칸에 그 사진 미리보기를 붙인다 */
+  function assignBatchUrls(anchor, kept, batch){
+    if (!batch || !batch.length) return;
+    var rows = [anchor];
+    R.forEach(function(r){ if (r !== anchor && r._anchor === anchor) rows.push(r); });
+    (kept || []).forEach(function(d, k){
+      var row = rows[k]; if (!row) return;
+      var p = toInt(d.page);
+      var src = (p >= 1 && p <= batch.length) ? batch[p - 1].item.url : '';
+      if (!src) src = batch[Math.min(k, batch.length - 1)].item.url || '';
+      if (src) row.url = src;
     });
   }
 
@@ -2137,18 +2175,20 @@
     renderList(); render();
   }
 
-  /* ── 대기열 처리 ── */
-  function pumpOcr(){
+  /* ── 대기열 처리 ──
+     사진은 최대 IMG_BATCH 장을 한 번의 호출로 묶어 보낸다(1/2쪽·2/2쪽처럼 이어지는 서류를 합쳐 읽게).
+     PDF는 한 작업이 전체 페이지를 3페이지씩 배치로 읽는다. */
+  function pumpOcr(direct){
     if (OCR_BUSY) return;
-    var job = OCR_Q.shift();
-    if (!job){ updateOcrUi(); return; }
-    var item = job.item;
-    if (R.indexOf(item) < 0) return pumpOcr();
+    if (OCR_HOLD_T){ clearTimeout(OCR_HOLD_T); OCR_HOLD_T = null; }
+    while (OCR_Q.length && R.indexOf(OCR_Q[0].item) < 0) OCR_Q.shift();
+    if (!OCR_Q.length){ updateOcrUi(); return; }
 
     if (!keyGet()){
-      item.busy = false; item.stage = '';
-      item.err = 'Gemini API 키가 필요합니다.';
-      OCR_PENDING = [job].concat(OCR_Q);
+      var firstJob = OCR_Q[0];
+      firstJob.item.busy = false; firstJob.item.stage = '';
+      firstJob.item.err = 'Gemini API 키가 필요합니다.';
+      OCR_PENDING = OCR_Q.slice();
       OCR_Q = [];
       renderList(); render();
       openKeyBox(true);
@@ -2157,15 +2197,41 @@
       return;
     }
 
+    /* 사진은 잠깐 모았다가 이어서 올라온 사진과 함께 묶는다 */
+    if (!direct && !OCR_Q[0].isPdf){
+      OCR_HOLD_T = setTimeout(function(){ OCR_HOLD_T = null; pumpOcr(true); }, IMG_HOLD_MS);
+      return;
+    }
+
+    var batch;
+    if (OCR_Q[0].isPdf){
+      batch = [OCR_Q.shift()];
+    } else {
+      batch = [];
+      while (OCR_Q.length && batch.length < IMG_BATCH && !OCR_Q[0].isPdf){
+        var bj = OCR_Q.shift();
+        if (R.indexOf(bj.item) >= 0) batch.push(bj);
+      }
+      if (!batch.length) return pumpOcr();
+    }
+    var job = batch[0];
+    var item = batch[0].item;
+    var multi = batch.length > 1;
+    batch.forEach(function(b, bi){ if (bi > 0) b.item._anchor = item; });
+
     OCR_BUSY = true;
-    item.busy = true; item.err = '';
-    item.stage = job.isPdf ? 'PDF 준비 중…' : '영수증 읽는 중…';
+    batch.forEach(function(b, bi){
+      b.item.busy = true; b.item.err = '';
+      b.item.stage = (bi === 0)
+        ? (b.isPdf ? 'PDF 준비 중…' : (multi ? '사진 ' + batch.length + '장 함께 읽는 중…' : '영수증 읽는 중…'))
+        : '사진 ' + batch.length + '장 함께 읽는 중…';
+    });
     renderList(); render();
     updateOcrUi();
 
     function end(){
       OCR_BUSY = false;
-      item.busy = false; item.stage = '';
+      batch.forEach(function(b){ b.item.busy = false; b.item.stage = ''; });
       renderList(); render();
       updateOcrUi();
       pumpOcr();
@@ -2177,10 +2243,8 @@
       if (code === 'gone'){ renderPdfView(); return end(); }
       if (code === 'key' || code === 'quota'){
         /* 키·한도 문제는 남은 작업까지 모두 세워 두고 재시도 버튼으로 넘긴다 */
-        OCR_PENDING = [job].concat(OCR_Q);
+        OCR_PENDING = batch.concat(OCR_Q);
         OCR_Q = [];
-      } else {
-        OCR_PENDING = (OCR_PENDING || []).concat([job]);
       }
       if (code === 'key'){
         item.err = 'Gemini API 키가 필요합니다.';
@@ -2204,13 +2268,14 @@
       } else {
         item.err = msg;
       }
-      OCR_PENDING = (OCR_PENDING || []).concat([job]);
+      if (code !== 'key' && code !== 'quota') OCR_PENDING = (OCR_PENDING || []).concat(batch);
       noticeText(msg, 'err');
       renderPdfView();
       end();
     }
 
     function succeed(out){
+      if (R.indexOf(item) < 0){ return end(); }
       var doc = out.doc;
       if (doc){
         var applied = applyRecognized(item, out.recs, doc);
@@ -2240,6 +2305,8 @@
         }
       } else {
         var a = applyRecognized(item, out.recs, null);
+        assignBatchUrls(item, a.kept, batch);
+        renderList(); render();
         if (!a.kept.length){
           noticeText('영수증 금액을 읽지 못했습니다. 칸에 직접 넣어 주세요.', 'err');
         } else if (a.kept.length > 1){
@@ -2251,7 +2318,7 @@
             if (d.visit_date) bits2.push(escHtml(d.visit_date));
             l2 += '<li><i>' + (k + 1) + '.</i><span>' + (bits2.join(' · ') || '영수증') + '</span><b>' + won(amt2) + '원</b></li>';
           });
-          noticeOpen('<span class="nc-ok">✓ 사진에서 영수증 ' + a.kept.length + '건을 읽었습니다</span>',
+          noticeOpen('<span class="nc-ok">✓ ' + (multi ? '사진 ' + batch.length + '장에서 ' : '사진에서 ') + '영수증 ' + a.kept.length + '건을 읽었습니다</span>',
             '<ul class="nc-list">' + l2 + '</ul><div class="nc-note">'
             + (a.careSet ? '영수증의 진료 구분을 보고 ‘계산 조건’의 치료 구분을 ' + (S.care === 'in' ? '입원' : '통원') + '으로 맞췄습니다. ' : '')
             + '숫자가 다르면 각 영수증 칸에서 바로 고치세요.</div>');
@@ -2282,7 +2349,7 @@
         succeed(out);
       });
     } else {
-      runImageJob(job, function(err, out){
+      runImageBatch(batch, function(err, out){
         if (err) return fail(err);
         succeed(out);
       });
