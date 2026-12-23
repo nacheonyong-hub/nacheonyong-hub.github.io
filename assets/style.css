@@ -439,7 +439,8 @@ tr:last-child td { border-bottom: 0; }
 /* ---------- 법령·판례 검색 · 보험사 약관 공시실(/law/) (2026-12-23) ---------- */
 .law-breadcrumb { padding-top: 16px; margin-bottom: 0; }
 section.law-section { padding: 12px 0 44px; }
-#law-search, #insurers { scroll-margin-top: 84px; }
+section[id], article[id] { scroll-margin-top: 80px; }
+.law-card[id] { scroll-margin-top: 84px; }
 
 .law-card {
   background: var(--card); border: 1px solid var(--line);
