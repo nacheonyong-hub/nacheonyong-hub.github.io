@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /naver-copy/
 
 Sitemap: https://nacheonyong-hub.github.io/sitemap.xml
