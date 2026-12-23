@@ -105,11 +105,14 @@ a:hover { text-decoration: underline; }
 .site-nav .nav-cta:hover { background: var(--brand-2); }
 
 @media (max-width: 720px) {
-  .header-inner { min-height: 58px; }
-  .site-nav { gap: 2px; }
+  .header-inner { min-height: 58px; flex-wrap: wrap; row-gap: 4px; padding-top: 8px; padding-bottom: 8px; }
+  .site-nav { gap: 2px; flex-wrap: wrap; }
   .site-nav a { font-size: 13.5px; padding: 7px 8px; }
   .site-nav .nav-hide { display: none; }
   .logo small { display: none; }
+}
+@media (max-width: 400px) {
+  .site-nav a { font-size: 13px; padding: 6px 6px; }
 }
 
 /* ---------- 버튼 ---------- */
@@ -395,8 +398,8 @@ tr:last-child td { border-bottom: 0; }
 }
 .hero-tagline em { font-style: normal; color: var(--brand-2); }
 
-.tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
-@media (max-width: 900px) { .tools-grid { grid-template-columns: 1fr; } }
+.tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: stretch; }
+@media (max-width: 760px) { .tools-grid { grid-template-columns: 1fr; } }
 .tool-card .btn { margin-top: auto; align-self: flex-start; }
 .tool-points { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 6px; }
 .tool-points li { font-size: 13.5px; color: var(--ink-2); position: relative; padding-left: 18px; line-height: 1.55; }
@@ -431,4 +434,85 @@ tr:last-child td { border-bottom: 0; }
 @media (max-width: 620px) {
   .cat-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
   .cat-tab { white-space: nowrap; flex: 0 0 auto; }
+}
+
+/* ---------- 법령·판례 검색 · 보험사 약관 공시실(/law/) (2026-12-23) ---------- */
+.law-breadcrumb { padding-top: 16px; margin-bottom: 0; }
+section.law-section { padding: 12px 0 44px; }
+#law-search, #insurers { scroll-margin-top: 84px; }
+
+.law-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 24px;
+}
+.law-card + .law-card { margin-top: 20px; }
+.law-card-head { margin-bottom: 16px; }
+.law-card-head .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.law-card-head h2 { font-size: clamp(20px, 2.6vw, 24px); letter-spacing: -0.03em; line-height: 1.35; margin: 0 0 6px; }
+.law-card-head p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.6; max-width: 48em; }
+.law-card-head p strong { color: var(--ink-2); }
+
+.law-form { display: grid; gap: 6px; margin: 0 0 18px; }
+.law-form label, .ins-controls label { font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
+.law-input {
+  width: 100%; font: inherit; font-size: 16px; line-height: 1.4;
+  padding: 12px 14px; border-radius: 11px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink);
+}
+.law-input::placeholder { color: var(--muted); opacity: .85; }
+.law-input:focus { outline: 2px solid color-mix(in srgb, var(--brand-2) 45%, transparent); outline-offset: 1px; border-color: var(--brand-2); }
+.law-field { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.law-field .law-input { flex: 1 1 300px; width: auto; min-width: 0; }
+.law-field .btn { flex: 0 0 auto; }
+.law-msg { margin: 2px 0 0; font-size: 13px; color: var(--muted); min-height: 1.2em; }
+.law-msg.is-error { color: #b42318; font-weight: 700; }
+@media (prefers-color-scheme: dark) { .law-msg.is-error { color: #ff9b8f; } }
+
+.law-quick { display: grid; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
+.law-quick-row { display: grid; gap: 7px; }
+.law-quick-label { font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: .01em; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  appearance: none; border: 1px solid var(--line); background: var(--bg-soft);
+  color: var(--ink-2); font: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.3;
+  padding: 8px 13px; border-radius: 999px; cursor: pointer; text-decoration: none;
+  transition: background .12s, color .12s, border-color .12s;
+}
+.chip:hover { border-color: var(--brand-2); color: var(--brand-2); text-decoration: none; }
+.chip.is-active { background: var(--brand); border-color: var(--brand); color: #fff; }
+.chip-link { background: var(--brand-soft); border-color: color-mix(in srgb, var(--brand-2) 22%, var(--line)); color: var(--brand); }
+
+.ins-controls { display: grid; gap: 6px; margin-bottom: 14px; max-width: 440px; }
+.ins-tabs { margin-bottom: 10px; }
+.law-count { display: block; margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+
+.ins-grid {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+}
+@media (max-width: 960px) { .ins-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .ins-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .ins-grid { grid-template-columns: 1fr; } }
+.ins-item { margin: 0; }
+.ins-item a {
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  height: 100%; padding: 12px 14px;
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px;
+  color: var(--ink); text-decoration: none;
+  transition: border-color .12s, background .12s, transform .12s;
+}
+.ins-item a:hover { text-decoration: none; border-color: var(--brand-2); background: var(--brand-soft); transform: translateY(-1px); }
+.ins-name { font-size: 14.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
+.ins-meta { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.ins-empty {
+  margin: 14px 0 0; padding: 14px 16px; border-radius: 12px;
+  border: 1px dashed var(--line); background: var(--bg-soft);
+  font-size: 13.5px; color: var(--muted);
+}
+.law-notes { display: grid; gap: 10px; margin-top: 20px; }
+@media (max-width: 620px) {
+  .law-card { padding: 18px 16px; }
+  .law-field .btn { flex: 1 1 auto; }
 }
