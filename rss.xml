@@ -3,16 +3,23 @@
   <channel>
     <title>보험재무주치의</title>
     <link>https://nacheonyong-hub.github.io/</link>
-    <description>약관·법령·판례를 직접 대조해 정리한 순수 보험 정보와 실전 계산기. 실손·교통사고 계산기, 10초 보험 자가진단, 주제별 28편의 보험 칼럼과 설계사 실무 전자책 4권을 제공합니다.</description>
+    <description>약관·법령·판례를 직접 대조해 정리한 순수 보험 정보와 실전 계산기. 실손·교통사고 계산기, 10초 보험 자가진단, 주제별 29편의 보험 칼럼과 설계사 실무 전자책 4권을 제공합니다.</description>
     <language>ko</language>
     <copyright>© 2026 보험재무주치의</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://nacheonyong-hub.github.io/rss.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://nacheonyong-hub.github.io/assets/icons/traffic-silson-512.png</url>
       <title>보험재무주치의</title>
       <link>https://nacheonyong-hub.github.io/</link>
     </image>
+    <item>
+      <title>누수 터졌을 때 일배책 vs 급배수누출 — 왜 내 집 배관 수리비는 안 나올까, 급배수 임시거주비는 또 따로인 이유</title>
+      <link>https://nacheonyong-hub.github.io/articles/leak-daily-liability-vs-drainage-leak.html</link>
+      <description>일배책은 남의 집 배상, 급배수설비 누출손해는 우리 집 직접 손해, 임시거주비는 별도 특약입니다. 급배수 특약도 배관 자체 수리비를 빼는 약관이 많고, 60일·90일 면책과 자기부담금 10%, 건축 30년 기준, 임대 주택 임시거주비 가입 불가까지 정리했습니다.</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <guid isPermaLink="true">https://nacheonyong-hub.github.io/articles/leak-daily-liability-vs-drainage-leak.html</guid>
+    </item>
     <item>
       <title>대리운전 중 사고, 누구 보험이 먼저일까 — 대인배상Ⅰ은 차주 보험, 내 차 수리비는 특약부터</title>
       <link>https://nacheonyong-hub.github.io/articles/designated-driver-accident-insurance.html</link>
