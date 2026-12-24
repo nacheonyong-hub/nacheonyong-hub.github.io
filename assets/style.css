@@ -583,11 +583,12 @@ html.short-modal-open, html.short-modal-open body { overflow: hidden; }
 .short-thumb:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--brand-2) 45%, var(--line)); }
 .short-thumb:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand-2) 55%, transparent); outline-offset: 2px; }
 .short-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.short-badge {
-  position: absolute; top: 9px; left: 9px; z-index: 1;
-  background: rgba(9, 20, 36, .82); color: #fff;
-  font-size: 11px; font-weight: 800; line-height: 1.2; padding: 4px 8px; border-radius: 999px;
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+.short-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.short-kind {
+  display: inline-flex; align-items: center;
+  font-size: 10.5px; font-weight: 800; line-height: 1.2; letter-spacing: .01em;
+  color: var(--brand); background: var(--brand-soft);
+  padding: 3px 7px; border-radius: 999px; white-space: nowrap;
 }
 .short-play {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
