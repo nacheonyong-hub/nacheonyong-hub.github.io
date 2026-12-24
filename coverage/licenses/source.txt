@@ -1,0 +1,4 @@
+PDF.js https://github.com/mozilla/pdf.js/tree/v4.10.38
+Tesseract.js https://github.com/naptha/tesseract.js/tree/v5.1.1
+Tesseract.js-core https://github.com/naptha/tesseract.js-core
+Tesseract language data https://github.com/naptha/tessdata and https://github.com/tesseract-ocr/tessdata_best
