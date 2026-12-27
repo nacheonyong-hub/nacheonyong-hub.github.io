@@ -3,16 +3,23 @@
   <channel>
     <title>보험재무주치의</title>
     <link>https://nacheonyong-hub.github.io/</link>
-    <description>약관·법령·판례를 직접 대조해 정리한 순수 보험 정보와 실전 계산기. 실손·교통사고 계산기, 10초 보험 자가진단, 주제별 31편의 보험 칼럼과 설계사 실무 전자책 4권을 제공합니다.</description>
+    <description>약관·법령·판례를 직접 대조해 정리한 순수 보험 정보와 실전 계산기. 실손·교통사고 계산기, 10초 보험 자가진단, 주제별 32편의 보험 칼럼과 설계사 실무 전자책 4권을 제공합니다.</description>
     <language>ko</language>
     <copyright>© 2026 보험재무주치의</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://nacheonyong-hub.github.io/rss.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://nacheonyong-hub.github.io/assets/icons/traffic-silson-512.png</url>
       <title>보험재무주치의</title>
       <link>https://nacheonyong-hub.github.io/</link>
     </image>
+    <item>
+      <title>2027년 실손보험, 1월 1일부터 달라지는 것 — 해외 3개월 체류 '사전 중지'·보험료 9.2% 인상·5세대 전환할인 5월 22일 마감</title>
+      <link>https://nacheonyong-hub.github.io/articles/silson-overseas-pause-2027.html</link>
+      <description>2027년 1월 1일부터 해외 파견·유학으로 3개월 이상 체류하는 개인 실손보험 가입자는 출국 전 사전 중지를 신청해 보험료와 보장을 함께 멈출 수 있습니다. 가입 1개월 이상·3개월 체류 조건, 체류 확인 서류, 귀국일부터 1개월 내 재개, 2027년 실손보험료 평균 9.2% 인상, 5세대 전환할인 5월 22일 마감, 실손24 미청구 보험금 찾기까지 정리했습니다.</description>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <guid isPermaLink="true">https://nacheonyong-hub.github.io/articles/silson-overseas-pause-2027.html</guid>
+    </item>
     <item>
       <title>진료기록 사본 발급, 가족이 받으려면 — 의료법 제21조가 가르는 네 갈래와 꼭 챙길 서류 3장</title>
       <link>https://nacheonyong-hub.github.io/articles/medical-record-family-consent.html</link>
