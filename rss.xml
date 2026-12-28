@@ -3,16 +3,23 @@
   <channel>
     <title>보험재무주치의</title>
     <link>https://nacheonyong-hub.github.io/</link>
-    <description>약관·법령·판례를 직접 대조해 정리한 순수 보험 정보와 실전 계산기. 실손·교통사고 계산기, 10초 보험 자가진단, 주제별 32편의 보험 칼럼과 설계사 실무 전자책 4권을 제공합니다.</description>
+    <description>약관·법령·판례를 직접 대조해 정리한 순수 보험 정보와 실전 계산기. 실손·교통사고 계산기, 10초 보험 자가진단, 주제별 33편의 보험 칼럼과 설계사 실무 전자책 4권을 제공합니다.</description>
     <language>ko</language>
     <copyright>© 2026 보험재무주치의</copyright>
-    <lastBuildDate>Sun, 27 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://nacheonyong-hub.github.io/rss.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://nacheonyong-hub.github.io/assets/icons/traffic-silson-512.png</url>
       <title>보험재무주치의</title>
       <link>https://nacheonyong-hub.github.io/</link>
     </image>
+    <item>
+      <title>배우자 사망보험, 내가 보험료를 내도 혼자 가입 못 합니다 — 상법 제731조 피보험자 서면동의·무효·철회 4가지</title>
+      <link>https://nacheonyong-hub.github.io/articles/others-life-insurance-consent.html</link>
+      <description>내가 보험료를 내더라도 배우자·자녀 등 타인의 사망을 보장하는 보험계약은 계약 체결 때 피보험자의 서면 동의(전자서명 포함)를 받아야 합니다. 계약마다 개별 서면, 대신 서명·건강확인서 서명의 효력, 동의 없는 계약의 무효와 보험료 반환(이자 포함), 수익자 변경 시 동의, 피보험자의 서면동의 철회와 실손 표준약관 개정까지 정리했습니다.</description>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+      <guid isPermaLink="true">https://nacheonyong-hub.github.io/articles/others-life-insurance-consent.html</guid>
+    </item>
     <item>
       <title>2027년 실손보험, 1월 1일부터 달라지는 것 — 해외 3개월 체류 '사전 중지'·보험료 9.2% 인상·5세대 전환할인 5월 22일 마감</title>
       <link>https://nacheonyong-hub.github.io/articles/silson-overseas-pause-2027.html</link>
