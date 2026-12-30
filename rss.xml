@@ -3,16 +3,23 @@
   <channel>
     <title>보험재무주치의</title>
     <link>https://nacheonyong-hub.github.io/</link>
-    <description>약관·법령·판례를 직접 대조해 정리한 순수 보험 정보와 실전 계산기. 실손·교통사고 계산기, 10초 보험 자가진단, 주제별 34편의 보험 칼럼과 설계사 실무 전자책 4권을 제공합니다.</description>
+    <description>약관·법령·판례를 직접 대조해 정리한 순수 보험 정보와 실전 계산기. 실손·교통사고 계산기, 10초 보험 자가진단, 주제별 35편의 보험 칼럼과 설계사 실무 전자책 4권을 제공합니다.</description>
     <language>ko</language>
     <copyright>© 2026 보험재무주치의</copyright>
-    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://nacheonyong-hub.github.io/rss.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://nacheonyong-hub.github.io/assets/icons/traffic-silson-512.png</url>
       <title>보험재무주치의</title>
       <link>https://nacheonyong-hub.github.io/</link>
     </image>
+    <item>
+      <title>내 보험사에서 수리비 일부를 받았는데 상대방과 합의해도 될까요? — 상법 제682조 보험자대위·자기부담금·합의 전 확인 4가지</title>
+      <link>https://nacheonyong-hub.github.io/articles/insurer-subrogation-settlement.html</link>
+      <description>보험금을 받으면 그 금액 한도에서 상대방에 대한 손해배상청구권이 보험사로 넘어갑니다(상법 제682조). 일부만 지급했다면 내 권리를 침해하지 않는 범위에서만 넘어가므로, 미보상손해와 자기부담금 중 상대 과실 몫은 내 권리로 남습니다. 이미 넘어간 몫의 포기 효력, 합의 전 보험사 동의, 배상청구를 받았을 때의 통지와 시효까지 법령·표준약관·판례로 정리했습니다.</description>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <guid isPermaLink="true">https://nacheonyong-hub.github.io/articles/insurer-subrogation-settlement.html</guid>
+    </item>
     <item>
       <title>보험사고 났을 때 며칠 안에 보험사에 알려야 하나요? — 상법 제657조 사고 통지의무·지체없이·증가된 손해 4가지</title>
       <link>https://nacheonyong-hub.github.io/articles/insurance-accident-notice-duty.html</link>
