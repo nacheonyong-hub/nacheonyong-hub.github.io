@@ -647,3 +647,21 @@ html.short-modal-open, html.short-modal-open body { overflow: hidden; }
 .summary-box.geo-answer p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.72; }
 .summary-box.geo-answer li { margin-bottom: 5px; }
 .source-note { font-size: 0.86rem; color: var(--muted); margin: -6px 0 18px; line-height: 1.6; }
+
+/* ---------- 운영자 소개·실사 프로필(2026-12-30) ---------- */
+.operator-block { padding: 8px 0 40px; }
+.operator-grid { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: center; }
+.operator-photo img {
+  display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+  border-radius: 22px; border: 1px solid var(--line); box-shadow: var(--shadow-lg);
+  background: var(--bg-soft);
+}
+.operator-text h2 { font-size: clamp(21px, 3vw, 27px); letter-spacing: -0.03em; margin: 0 0 10px; }
+.operator-text p { margin: 0 0 12px; font-size: 15px; color: var(--muted); line-height: 1.7; }
+.operator-text .btn { margin-top: 4px; }
+@media (max-width: 720px) {
+  .operator-block { padding: 4px 0 32px; }
+  .operator-grid { grid-template-columns: 1fr; gap: 20px; }
+  .operator-photo { max-width: 190px; }
+}
+img.profile-avatar { display: block; object-fit: cover; border: 1px solid var(--line); background: var(--bg-soft); }
